@@ -276,7 +276,8 @@
     const previousPath = safeSessionGet(PREVIOUS_PATH_KEY);
     if (!rotateExpiredSession()) {
       if (!safeSessionGet(SESSION_STARTED_KEY)) {
-        track("session_start", { path: currentPath, landing_page: currentPath, ...(previousPath ? { previous_path: previousPath } : {}) });
+        const contactAnchor = ["#kontakt", "#contact"].includes(location.hash) && source() === "google_ads" ? location.hash : null;
+        track("session_start", { path: currentPath, landing_page: currentPath, ...(previousPath ? { previous_path: previousPath } : {}), ...(contactAnchor ? { section: contactAnchor } : {}) });
         safeSessionSet(SESSION_STARTED_KEY, "1");
       }
       track("page_view", { path: currentPath, ...(previousPath ? { previous_path: previousPath } : {}) });
