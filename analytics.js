@@ -7,6 +7,8 @@
   const BROWSER_TTL_MS = 90 * 24 * 60 * 60 * 1000;
   const SOURCE_KEY = "ha_analytics_source_v2";
   const CAMPAIGN_KEY = "ha_analytics_campaign_v2";
+  const ADS_LANDING_KEY = "ha_analytics_ads_landing_v1";
+  const AD_CLICK_PARAMS = ["gclid", "gbraid", "wbraid"];
   const FORM_START_ATTRIBUTE = "data-ha-analytics-started";
   const FLUSH_DELAY_MS = 700;
   const HEARTBEAT_MS = Math.max(1000, Number(window.HA_EXPERT_ANALYTICS_HEARTBEAT_MS) || 15000);
@@ -66,9 +68,15 @@
     return "EN";
   };
   const pathOnly = () => window.location.pathname.replace(/\/index\.html$/, "/").replace(/\/{2,}/g, "/") || "/";
+  const paidMedium = /^(cpc|ppc|paid|paidsearch)$/;
+  const hasGoogleAdsMarker = (params) =>
+    AD_CLICK_PARAMS.some(key => params.getAll(key).some(value => value.trim())) ||
+    (/^(google|googleads|google_ads)$/.test((params.get("utm_source") || "").trim().toLowerCase()) &&
+      paidMedium.test((params.get("utm_medium") || "").trim().toLowerCase()));
   const campaignMarkers = () => {
     const params = new URLSearchParams(window.location.search);
-    const markers = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid"].filter((name) => params.has(name));
+    const markers = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", ...AD_CLICK_PARAMS]
+      .filter(name => params.getAll(name).some(value => value.trim()));
     try {
       const host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : "";
       if (/(^|\.)bing\.com$/.test(host)) markers.unshift("bing");
@@ -77,10 +85,9 @@
   };
   const source = () => {
     const params = new URLSearchParams(window.location.search);
-    const medium = (params.get("utm_medium") || "").toLowerCase();
-    const campaignSource = (params.get("utm_source") || "").toLowerCase();
-    if (["gclid", "gbraid", "wbraid"].some(key => params.has(key)) || (/^(google|googleads|google_ads)$/.test(campaignSource) && /^(cpc|ppc|paid|paidsearch)$/.test(medium))) return "google_ads";
-    if (/^(cpc|ppc|paid|paidsearch|paid_social)$/.test(medium)) return "other";
+    const medium = (params.get("utm_medium") || "").trim().toLowerCase();
+    if (hasGoogleAdsMarker(params)) return "google_ads";
+    if (paidMedium.test(medium) || medium === "paid_social") return "other";
     if (!document.referrer) return "direct";
     try {
       const referrer = new URL(document.referrer);
@@ -90,12 +97,15 @@
     } catch (error) { return "other"; }
   };
   const commonPayload = (now = Date.now()) => {
-    if (!safeSessionGet(SOURCE_KEY)) safeSessionSet(SOURCE_KEY, source());
-    const payload = { event_id: randomToken("evt"), session_id: getSessionId(), timestamp: new Date(now).toISOString(), language: language(), source: safeSessionGet(SOURCE_KEY) || source(), device: window.matchMedia("(max-width: 820px)").matches ? "mobile" : "desktop", measurement_version: 2 };
+    const entrySource = safeSessionGet(SOURCE_KEY) || source();
+    if (!safeSessionGet(SOURCE_KEY)) {
+      safeSessionSet(SOURCE_KEY, entrySource);
+      if (entrySource === "google_ads") safeSessionSet(ADS_LANDING_KEY, pathOnly());
+    }
+    const payload = { event_id: randomToken("evt"), session_id: getSessionId(), timestamp: new Date(now).toISOString(), language: language(), source: entrySource, device: window.matchMedia("(max-width: 820px)").matches ? "mobile" : "desktop", measurement_version: 2 };
     const browserId = getBrowserId();
     if (browserId) payload.browser_id = browserId;
-    const campaign = safeSessionGet(CAMPAIGN_KEY) || campaignMarkers();
-    if (campaign) safeSessionSet(CAMPAIGN_KEY, campaign);
+    const campaign = safeSessionGet(CAMPAIGN_KEY);
     if (campaign) payload.campaign = campaign;
     return payload;
   };
@@ -108,19 +118,30 @@
     const lastEventAt = Number(safeSessionGet(SESSION_LAST_EVENT_KEY));
     return !Number.isFinite(lastEventAt) || lastEventAt <= 0 || now - lastEventAt > SESSION_IDLE_TIMEOUT_MS;
   };
+  const rememberCampaign = () => {
+    if (safeSessionGet(SOURCE_KEY)) return;
+    const campaign = campaignMarkers();
+    if (campaign) safeSessionSet(CAMPAIGN_KEY, campaign);
+  };
+  const recordSessionStart = (currentPath, previousPath, now) => {
+    rememberCampaign();
+    const contactAnchor = ["#kontakt", "#contact"].includes(location.hash) && source() === "google_ads" ? location.hash : null;
+    enqueueEvent("session_start", { path: currentPath, landing_page: currentPath, ...(previousPath ? { previous_path: previousPath } : {}), ...(contactAnchor ? { section: contactAnchor } : {}) }, now);
+    safeSessionSet(SESSION_STARTED_KEY, "1");
+  };
+  const resetSession = () => {
+    [SOURCE_KEY, CAMPAIGN_KEY, ADS_LANDING_KEY, SESSION_KEY, SESSION_STARTED_KEY, SESSION_LAST_EVENT_KEY]
+      .forEach(safeSessionRemove);
+  };
   const rotateExpiredSession = (now = Date.now()) => {
     if (!active || !consentAllowed() || !sessionExpired(now)) return false;
     const currentPath = pathOnly();
     const previousPath = safeSessionGet(PREVIOUS_PATH_KEY);
-    safeSessionRemove(SOURCE_KEY); safeSessionRemove(CAMPAIGN_KEY);
-    safeSessionRemove(SESSION_KEY);
-    safeSessionRemove(SESSION_STARTED_KEY);
-    safeSessionRemove(SESSION_LAST_EVENT_KEY);
+    resetSession();
     sentScroll = new Set(); sentSections = new Set(); activeRemainderMs = 0;
     heartbeatStartedAt = document.visibilityState === "visible" && document.hasFocus() ? performance.now() : null;
     document.querySelectorAll(`[${FORM_START_ATTRIBUTE}]`).forEach((form) => form.removeAttribute(FORM_START_ATTRIBUTE));
-    enqueueEvent("session_start", { path: currentPath, landing_page: currentPath, ...(previousPath ? { previous_path: previousPath } : {}) }, now);
-    safeSessionSet(SESSION_STARTED_KEY, "1");
+    recordSessionStart(currentPath, previousPath, now);
     enqueueEvent("page_view", { path: currentPath, ...(previousPath ? { previous_path: previousPath } : {}) }, now);
     safeSessionSet(PREVIOUS_PATH_KEY, currentPath);
     observeSections(); observeForm();
@@ -274,11 +295,12 @@
     sentScroll = new Set(); sentSections = new Set();
     const currentPath = pathOnly();
     const previousPath = safeSessionGet(PREVIOUS_PATH_KEY);
+    const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+    if (source() === "google_ads" && navigationType !== "back_forward" &&
+        (navigationType === "navigate" || safeSessionGet(SOURCE_KEY) !== "google_ads")) resetSession();
     if (!rotateExpiredSession()) {
       if (!safeSessionGet(SESSION_STARTED_KEY)) {
-        const contactAnchor = ["#kontakt", "#contact"].includes(location.hash) && source() === "google_ads" ? location.hash : null;
-        track("session_start", { path: currentPath, landing_page: currentPath, ...(previousPath ? { previous_path: previousPath } : {}), ...(contactAnchor ? { section: contactAnchor } : {}) });
-        safeSessionSet(SESSION_STARTED_KEY, "1");
+        recordSessionStart(currentPath, previousPath, Date.now());
       }
       track("page_view", { path: currentPath, ...(previousPath ? { previous_path: previousPath } : {}) });
       safeSessionSet(PREVIOUS_PATH_KEY, currentPath);
@@ -295,8 +317,8 @@
     if (observer) observer.disconnect();
     if (formObserver) formObserver.disconnect();
     flushTimer = null; heartbeatTimer = null; observer = null; heartbeatStartedAt = null;
-    safeSessionRemove(SOURCE_KEY); safeSessionRemove(CAMPAIGN_KEY);
-    safeSessionRemove(SESSION_KEY); safeSessionRemove(SESSION_STARTED_KEY); safeSessionRemove(SESSION_LAST_EVENT_KEY); safeSessionRemove(PREVIOUS_PATH_KEY);
+    resetSession();
+    safeSessionRemove(PREVIOUS_PATH_KEY);
     document.querySelectorAll(`[${FORM_START_ATTRIBUTE}]`).forEach((form) => form.removeAttribute(FORM_START_ATTRIBUTE));
   };
   const syncConsent = () => {
@@ -305,7 +327,7 @@
     if (active && returning !== previousReturnVisits) stop({forgetIdentity: !returning});
     previousReturnVisits = returning;
     if (!returning) forgetBrowser();
-    if (allowed) start(); else { forgetBrowser(); if (active) stop(); }
+    if (allowed) start(); else if (active) stop(); else { resetSession(); safeSessionRemove(PREVIOUS_PATH_KEY); }
   };
   document.addEventListener("submit", event => {
     if (active && event.isTrusted && event.target.id === "contactForm") track("form_attempt", { path:pathOnly(), action_name:"submit" }, { immediate:true });
@@ -354,6 +376,20 @@
     emitHeartbeat(true); safeSessionSet(PREVIOUS_PATH_KEY, pathOnly()); flush(true);
   });
   window.addEventListener("ha:consent-changed", syncConsent);
-  window.HAExpertAnalytics = Object.freeze({ track: (eventType, details = {}) => track(eventType, details, { immediate: true }), isActive: () => active && consentAllowed(), sessionId: () => active && consentAllowed() ? getSessionId() : null });
+  const contactEntry = (firstTouch) => {
+    if (!active || !consentAllowed()) return {};
+    rotateExpiredSession();
+    const firstQuery = String(firstTouch.query || location.search || "");
+    const firstWasAds = hasGoogleAdsMarker(new URLSearchParams(firstQuery));
+    if ((safeSessionGet(SOURCE_KEY) || source()) === "google_ads") {
+      return {
+        landing: safeSessionGet(ADS_LANDING_KEY) || (firstWasAds && firstTouch.landing) || pathOnly(),
+        referrer: "",
+        query: "google_ads"
+      };
+    }
+    return { query: firstWasAds ? "" : firstQuery };
+  };
+  window.HAExpertAnalytics = Object.freeze({ track: (eventType, details = {}) => track(eventType, details, { immediate: true }), isActive: () => active && consentAllowed(), sessionId: () => active && consentAllowed() ? getSessionId() : null, contactEntry });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncConsent, { once: true }); else syncConsent();
 })();

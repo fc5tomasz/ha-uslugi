@@ -97,7 +97,7 @@
       'analytics_storage': 'denied'
     });
   </script>
-  <script src="../consent.js?v=20261129-ads-contact-v1"></script>
+  <script src="../consent.js?v=20261129-ads-attribution-v2"></script>
   <script>
     gtag('js', new Date());
 
@@ -560,6 +560,7 @@
       } catch (error) {
         firstTouch = {};
       }
+      const entry = window.HAExpertAnalytics?.contactEntry?.(firstTouch) || {};
       const setField = (fieldName, value) => {
         const field = form.querySelector(`input[name="${fieldName}"]`);
         if (field) {
@@ -567,9 +568,9 @@
         }
       };
       setField("page_path", window.location.pathname);
-      setField("landing_page", firstTouch.landing || window.location.pathname);
-      setField("referrer", firstTouch.referrer || document.referrer || "");
-      setField("utm", String(firstTouch.query || window.location.search || "").replace(/^\?/, ""));
+      setField("landing_page", entry.landing || firstTouch.landing || window.location.pathname);
+      setField("referrer", entry.referrer ?? firstTouch.referrer ?? document.referrer);
+      setField("utm", String(entry.query || "").replace(/^\?/, ""));
     };
 
     const getContactFormEndpoint = () => {
@@ -733,17 +734,19 @@
         if (response.ok && result && result.ok === true) {
           const isProductionSite = window.location.hostname === "ha-expert.com" || window.location.hostname === "www.ha-expert.com";
           const isDryRun = result.dry_run === true;
+          const isTest = isDryRun || result.is_test === true;
+          const isNewAcceptance = result.conversion_eligible === true && result.is_test === false && result.duplicate !== true;
           const firstConfirmation = !confirmedSubmissionIds.has(submissionId);
-          if (!isDryRun) confirmedSubmissionIds.add(submissionId);
+          if (!isTest) confirmedSubmissionIds.add(submissionId);
           try {
-            if (firstConfirmation && !isDryRun && isProductionSite && (window.HAExpertConsent && window.HAExpertConsent.has("marketing")) && typeof gtag === "function") {
+            if (firstConfirmation && !isTest && isNewAcceptance && isProductionSite && (window.HAExpertConsent && window.HAExpertConsent.has("marketing")) && typeof gtag === "function") {
               gtag('event', 'conversion', {'send_to': 'AW-18087588380/ej4vCOfps54cEJzk6rBD', 'transaction_id': submissionId});
             }
           } catch (measurementError) {
             console.warn("Contact measurement unavailable", measurementError && measurementError.name);
           }
           try {
-            if (firstConfirmation && !isDryRun && window.HAExpertAnalytics) {
+            if (firstConfirmation && !isTest && window.HAExpertAnalytics) {
               window.HAExpertAnalytics.track("contact_form_submit", { path: window.location.pathname, action_name: "client_ack", event_id: `ack_${submissionId}` });
             }
           } catch (measurementError) {
