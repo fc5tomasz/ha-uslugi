@@ -1,0 +1,78 @@
+html:has(#contactSuccessDialog[open]) {
+  overflow: hidden;
+}
+
+#contactSuccessDialog {
+  width: min(34rem, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 28px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-lg);
+  background: var(--card-strong);
+  color: var(--text);
+  box-shadow: var(--shadow-soft);
+  font-family: Inter, "Avenir Next", "Segoe UI", sans-serif;
+}
+
+#contactSuccessDialog::backdrop {
+  background: rgba(5, 11, 20, .76);
+}
+
+#contactSuccessTitle {
+  margin: 0 40px 14px 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+#contactSuccessTitle:focus {
+  outline: none;
+}
+
+#contactSuccessDialog p {
+  margin: 0 0 10px;
+  color: var(--muted-strong);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+#contactSuccessDialog strong {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+#contactSuccessDialog .contact-success-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font: 1.5rem/1 Inter, sans-serif;
+}
+
+#contactSuccessDialog .contact-success-confirm {
+  min-height: 46px;
+  margin-top: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+#contactSuccessDialog button:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+  #contactSuccessDialog {
+    padding: 20px;
+  }
+
+  #contactSuccessTitle {
+    font-size: 19px;
+  }
+
+  #contactSuccessDialog .contact-success-confirm {
+    width: 100%;
+  }
+}

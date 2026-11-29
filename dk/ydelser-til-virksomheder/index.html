@@ -23,6 +23,7 @@
   <script src="../../consent.js?v=20261129-ads-contact-v1"></script>
   <script>gtag('js',new Date());gtag('config','AW-18087588380');</script>
   <link rel="stylesheet" href="/pl-services-nav.css?v=20261015-business-i18n-1" />
+  <link rel="stylesheet" href="/assets/contact-success-dialog.css?v=20261129-contact-dialog-1" />
 </head>
 <body class="knowledge-page pl-home-bg-test service-page">
   <header class="scrolled"><div class="nav"><a class="logo" href="/dk/" aria-label="Tomasz Furdal, Home Assistant Expert"><img class="logo-image" src="../../assets/brand/logo-wyciete.png" alt="Tomasz Furdal, Home Assistant Expert" title="Home Assistant Expert, Tomasz Furdal" /></a><button class="nav-toggle" type="button" aria-expanded="false" aria-label="Åbn menu"><span aria-hidden="true">☰</span></button><a class="nav-mobile-link about-link" href="/dk/#om-mig">Om mig</a><a class="nav-mobile-link contact-link" href="/dk/#kontakt">Kontakt</a><nav id="primary-nav" aria-label="Hovednavigation"><ul><li data-services><a href="/dk/ydelser/" role="button" aria-expanded="false" aria-controls="services-submenu" class="is-section-active">Ydelser</a><ul id="services-submenu" hidden><li><a href="/dk/ydelser/">Ydelser</a></li><li><a href="/dk/home-assistant-konsulent/">Rådgivning</a></li><li><a href="/dk/ydelser-til-virksomheder/" aria-current="page">Ydelser til virksomheder</a></li></ul></li><li><a href="/dk/#om-mig">Om mig</a></li><li><a href="/dk/#saadan-arbejder-jeg">Sådan arbejder jeg</a></li><li><a href="/dk/#priser">Priser</a></li><li><a href="/dk/#kontakt">Kontakt</a></li><li class="nav-secondary-start"><a href="/dk/projekter/">Projekter</a></li><li><a href="/dk/vejledninger/">Vejledninger</a></li><li><a href="/dk/demo/">HA-demo</a></li></ul></nav><div class="lang-switch" aria-label="Sprogvalg"><a class="lang-btn" href="/pl/uslugi-dla-firm/" aria-label="Polski"><img class="lang-flag" src="../../assets/flags/pl.svg" alt="Polski" /></a><a class="lang-btn active" href="/dk/ydelser-til-virksomheder/" aria-label="Dansk" aria-current="page"><img class="lang-flag" src="../../assets/flags/dk.svg" alt="Dansk" /></a><a class="lang-btn" href="/en/services-for-businesses/" aria-label="English"><img class="lang-flag" src="../../assets/flags/gb.svg" alt="English" /></a></div><a class="nav-cta" href="/dk/#kontakt">Gratis vurdering</a></div></header>
@@ -79,6 +80,17 @@
             <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
           </form></div></div></section>
 </main>
+
+  <dialog id="contactSuccessDialog" aria-labelledby="contactSuccessTitle" aria-describedby="contactSuccessText">
+    <button type="button" class="btn-ghost contact-success-close" aria-label="Luk">×</button>
+    <h2 id="contactSuccessTitle" tabindex="-1" autofocus>Tak, din henvendelse er sendt</h2>
+    <div id="contactSuccessText">
+      <p>Jeg gennemgår beskrivelsen og svarer hurtigst muligt.</p>
+      <p>Mit svar kommer fra <strong>kontakt@ha-expert.com</strong>.</p>
+      <p>Hvis du ikke kan se det i din indbakke, så tjek også din spammappe.</p>
+    </div>
+    <button type="button" class="btn-primary contact-success-confirm">Forstået</button>
+  </dialog>
   <footer><div class="footer-company"><span>HA Expert · CVR 46751205</span><span>Mosevej 2, 8620 Kjellerup</span><a href="mailto:kontakt@ha-expert.com">kontakt@ha-expert.com</a><span class="footer-company__desc">Fjernkonfiguration, integrationer og support til Home Assistant.</span></div><div class="footer-inner"><span>© <span id="year"></span> Tomasz Furdal · Home Assistant &amp; Integrationer</span><span>Betaling: bankoverførsel · MobilePay · BLIK · Revolut · PayPal</span><a class="footer-privacy-link" href="/dk/privatlivspolitik/">Privatlivspolitik</a></div></footer><script src="../../nav.js?v=20261015-menu-guides-2"></script><script src="/pl-services-nav.js?v=20261016-static-menu-1"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -95,6 +107,11 @@
     const idleButtonText = submitButton.textContent;
     const originalFormAction = form.action;
     let statusResetTimer = null;
+    const successDialog = document.getElementById("contactSuccessDialog");
+    successDialog.querySelectorAll("button").forEach((button) => {
+      button.addEventListener("click", () => successDialog.close());
+    });
+    successDialog.addEventListener("close", () => nameInput.focus({ preventScroll: true }));
     let isSubmitting = false;
     let contactFormStarted = false;
     const selectedAttachments = [];
@@ -405,28 +422,24 @@
           } catch (measurementError) {
             console.warn("Contact measurement unavailable", measurementError && measurementError.name);
           }
-          statusEl.className = "form-status ok";
-          const successLines = ["Tak for din besked. Den er sendt.", "Jeg læser den og svarer på den e-mailadresse, du har oplyst.", "Hvis du ikke får svar fra mig, så tjek også din spammappe."];
-          if (isDryRun) {
-            statusEl.textContent = "Formulartesten blev gennemført. Der blev ikke sendt e-mail eller Telegram-besked.";
-          } else {
-            statusEl.replaceChildren(...successLines.map((line, index) => {
-              const paragraph = document.createElement("p");
-              paragraph.textContent = line;
-              paragraph.style.cssText = `margin:${index ? ".4em" : "0"} 0 0;color:inherit;font:inherit;`;
-              return paragraph;
-            }));
-          }
           form.reset();
           selectedAttachments.length = 0;
           renderAttachmentList();
           submissionIdInput.value = "";
-          nameInput.focus();
-          statusResetTimer = window.setTimeout(() => {
+          if (isDryRun) {
+            statusEl.className = "form-status ok";
+            statusEl.textContent = "Formulartesten blev gennemført. Der blev ikke sendt e-mail eller Telegram-besked.";
+            nameInput.focus();
+            statusResetTimer = window.setTimeout(() => {
+              statusEl.className = "form-status";
+              statusEl.textContent = "";
+              statusResetTimer = null;
+            }, 10000);
+          } else {
             statusEl.className = "form-status";
             statusEl.textContent = "";
-            statusResetTimer = null;
-          }, 10000);
+            successDialog.showModal();
+          }
         } else {
           if (window.HAExpertAnalytics) window.HAExpertAnalytics.track("form_error", {path:location.pathname,action_name:"server_response"});
           console.error("Form submit failed:", response.status, result && result.error);
