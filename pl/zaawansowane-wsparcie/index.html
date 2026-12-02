@@ -15,6 +15,7 @@
   <meta property="og:locale" content="pl_PL" />
   <link rel="stylesheet" href="../../styles.css?v=20261015-menu-guides-2" />
   <link rel="stylesheet" href="/pl-services-nav.css?v=20261015-business-i18n-1" />
+  <link rel="stylesheet" href="/assets/contact-success-dialog.css?v=20261129-contact-dialog-1" />
 </head>
 <body class="advanced-support-page">
   <header>
@@ -121,8 +122,13 @@
       <p class="section-subtitle">Najlepiej podaj od razu stack, np. Zigbee2MQTT lub ZHA, typ hosta, liczbę urządzeń, objawy, logi i zrzuty z paneli.</p>
       <div class="contact-grid">
         <div class="card contact-card">
-          <form id="contactForm" action="https://formspree.io/f/mkgdyyrv" method="POST">
-            <input type="hidden" name="lang" value="pl-tech" />
+          <form id="contactForm" action="https://formularz.ha-expert.com/api/contact" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="lang" value="pl" />
+            <input type="hidden" name="page_path" value="/pl/zaawansowane-wsparcie/" />
+            <div class="contact-honeypot" aria-hidden="true" hidden>
+              <label for="hpNote">Nie wypełniaj tego pola</label>
+              <input id="hpNote" name="hp_note" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" />
+            </div>
             <div class="form-grid">
               <div class="form-group">
                 <label for="name">Imię<span>*</span></label>
@@ -143,12 +149,23 @@
         </div>
         <div class="card contact-aside">
           <p>Jeśli wolisz, napisz bezpośrednio na:</p>
-          <div><span class="email-pill">fc5tomasz@gmail.com</span></div>
+          <div><a class="email-pill" href="mailto:kontakt@ha-expert.com">kontakt@ha-expert.com</a></div>
           <p>W wiadomości podaj: host, wersję Home Assistant, integracje radiowe, problematyczne encje, objawy oraz kroki do odtworzenia błędu.</p>
         </div>
       </div>
     </section>
   </main>
+
+  <dialog id="contactSuccessDialog" aria-labelledby="contactSuccessTitle" aria-describedby="contactSuccessText">
+    <button type="button" class="btn-ghost contact-success-close" aria-label="Zamknij">×</button>
+    <h2 id="contactSuccessTitle" tabindex="-1" autofocus>Dziękuję, zgłoszenie zostało wysłane</h2>
+    <div id="contactSuccessText">
+      <p>Zapoznam się z opisem i odpowiem najszybciej, jak będzie to możliwe.</p>
+      <p>Odpowiedź wyślę z adresu <strong>kontakt@ha-expert.com</strong>.</p>
+      <p>Jeśli nie zobaczysz jej w skrzynce odbiorczej, proszę sprawdzić również folder Spam.</p>
+    </div>
+    <button type="button" class="btn-primary contact-success-confirm">Rozumiem</button>
+  </dialog>
 
   <footer>
     <div class="footer-company"><span>HA Expert · CVR 46751205</span><span>Mosevej 2, 8620 Kjellerup</span><a href="mailto:kontakt@ha-expert.com">kontakt@ha-expert.com</a><span class="footer-company__desc">Zdalna konfiguracja, integracje i wsparcie Home Assistant.</span></div><div class="footer-inner">
@@ -163,8 +180,6 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    const form = document.getElementById("contactForm");
-    const statusEl = document.getElementById("formStatus");
     const lightbox = document.getElementById("lightbox");
     const lightboxImage = document.getElementById("lightboxImage");
     const lightboxClose = document.getElementById("lightboxClose");
@@ -198,29 +213,112 @@
       }
     });
 
+    const form = document.getElementById("contactForm");
+    const statusEl = document.getElementById("formStatus");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const idleButtonText = submitButton.textContent;
+    const successDialog = document.getElementById("contactSuccessDialog");
+    const fieldLimits = { name: 160, email: 320, message: 20000 };
+    const contactFields = Object.keys(fieldLimits).map((name) => form.elements.namedItem(name));
+    const isLocalPreview = /^(localhost|127\.0\.0\.1|192\.168\.2\.149|100\.109\.244\.70)$/.test(window.location.hostname);
+    const endpoint = isLocalPreview ? `http://${window.location.hostname}:8092/api/contact` : form.action;
+    const fallback = " Można też napisać bezpośrednio na kontakt@ha-expert.com.";
+    const unconfirmed = "Nie udało się potwierdzić wysłania wiadomości. Proszę spróbować ponownie za chwilę." + fallback;
+    let isSubmitting = false;
+    let pendingSubmission;
+
+    successDialog.querySelectorAll("button").forEach((button) => {
+      button.addEventListener("click", () => successDialog.close());
+    });
+    successDialog.addEventListener("close", () => contactFields[0].focus({ preventScroll: true }));
+    contactFields.forEach((field) => {
+      field.addEventListener("input", () => field.setCustomValidity(""));
+    });
+
+    function failureMessage(status, error) {
+      if (status === 409 || error === "in_progress") {
+        return "Poprzednia próba wysłania wiadomości jeszcze trwa. Proszę odczekać chwilę i spróbować ponownie.";
+      }
+      if (status === 429) {
+        return "Zbyt wiele prób wysłania wiadomości. Proszę odczekać minutę i spróbować ponownie.";
+      }
+      if (error === "invalid_email") return "Proszę sprawdzić podany adres e-mail.";
+      if (error === "delivery_failed" || (status >= 400 && status < 500)) {
+        return "Nie udało się wysłać wiadomości. Proszę spróbować ponownie." + fallback;
+      }
+      return unconfirmed;
+    }
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (isSubmitting) return;
+
+      const payload = new FormData(form);
+      contactFields.forEach((field) => {
+        const value = field.value.trim();
+        field.setCustomValidity("");
+        if (!value) {
+          field.setCustomValidity("Proszę uzupełnić to pole.");
+        } else if (value.length > fieldLimits[field.name]) {
+          field.setCustomValidity("Proszę skrócić wpis w tym polu.");
+        } else if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          field.setCustomValidity("Proszę wpisać poprawny adres e-mail.");
+        }
+        payload.set(field.name, value);
+      });
+      if (!form.reportValidity()) return;
+
+      const submittedFields = JSON.stringify(Array.from(payload.entries()));
+      if (pendingSubmission?.fields !== submittedFields) {
+        const id = typeof window.crypto?.randomUUID === "function"
+          ? window.crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2).padEnd(12, "0")}`;
+        pendingSubmission = { id, fields: submittedFields };
+      }
+      payload.set("submission_id", pendingSubmission.id);
+
+      isSubmitting = true;
+      submitButton.disabled = true;
+      submitButton.textContent = "Wysyłam…";
+      form.setAttribute("aria-busy", "true");
+      contactFields.forEach((field) => { field.readOnly = true; });
       statusEl.className = "form-status";
       statusEl.textContent = "Wysyłam…";
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 30000);
 
       try {
-        const response = await fetch(form.action, {
+        const response = await fetch(endpoint, {
           method: "POST",
           headers: { Accept: "application/json" },
-          body: new FormData(form)
+          body: payload,
+          signal: controller.signal
         });
-
-        if (response.ok) {
-          statusEl.className = "form-status ok";
-          statusEl.textContent = "Gotowe. Otrzymałem wiadomość, wrócę z odpowiedzią na maila.";
-          form.reset();
-        } else {
+        const result = await response.json().catch(() => null);
+        if (!response.ok || result?.ok !== true) {
           statusEl.className = "form-status err";
-          statusEl.textContent = "Nie wyszło. Spróbuj ponownie albo napisz na: fc5tomasz@gmail.com";
+          statusEl.textContent = failureMessage(response.status, result?.error);
+          return;
+        }
+        form.reset();
+        pendingSubmission = undefined;
+        statusEl.textContent = "";
+        if (result.dry_run === true || result.is_test === true) {
+          statusEl.className = "form-status ok";
+          statusEl.textContent = "Test formularza zakończony poprawnie. E-mail i Telegram nie zostały wysłane.";
+        } else {
+          successDialog.showModal();
         }
       } catch (_) {
         statusEl.className = "form-status err";
-        statusEl.textContent = "Nie wyszło. Spróbuj ponownie albo napisz na: fc5tomasz@gmail.com";
+        statusEl.textContent = unconfirmed;
+      } finally {
+        window.clearTimeout(timeout);
+        isSubmitting = false;
+        submitButton.disabled = false;
+        submitButton.textContent = idleButtonText;
+        form.removeAttribute("aria-busy");
+        contactFields.forEach((field) => { field.readOnly = false; });
       }
     });
   </script>
