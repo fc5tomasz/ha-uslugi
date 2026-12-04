@@ -177,6 +177,7 @@
 
   <script src="/nav.js?v=20261015-menu-guides-2"></script><script src="/pl-services-nav.js?v=20261016-static-menu-1"></script>
 
+  <script src="/assets/contact-attribution.js?v=1"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -276,6 +277,7 @@
         pendingSubmission = { id, fields: submittedFields };
       }
       payload.set("submission_id", pendingSubmission.id);
+      window.HAExpertContactAttribution?.append(payload);
 
       isSubmitting = true;
       submitButton.disabled = true;

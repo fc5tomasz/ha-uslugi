@@ -49,9 +49,6 @@
             <input type="hidden" name="lang" value="en" />
             <input id="submissionId" type="hidden" name="submission_id" value="" />
             <input type="hidden" name="page_path" value="" />
-            <input type="hidden" name="landing_page" value="" />
-            <input type="hidden" name="referrer" value="" />
-            <input type="hidden" name="utm" value="" />
             <div class="contact-honeypot" aria-hidden="true" hidden>
               <label for="hpNote">Leave this field empty</label>
               <input id="hpNote" name="hp_note" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" />
@@ -110,6 +107,7 @@
     <button type="button" class="btn-primary contact-success-confirm">Got it</button>
   </dialog>
   <footer><div class="footer-company"><span>HA Expert · CVR 46751205</span><span>Mosevej 2, 8620 Kjellerup</span><a href="mailto:kontakt@ha-expert.com">kontakt@ha-expert.com</a><span class="footer-company__desc">Remote configuration, integrations and support for Home Assistant.</span></div><div class="footer-inner"><span>© <span id="year"></span> Tomasz Furdal · Home Assistant &amp; Integrations</span><span>Payments: bank transfer · PayPal · Revolut · MobilePay · BLIK</span><a class="footer-privacy-link" href="/en/privacy-policy/">Privacy Policy</a></div></footer><script src="../../nav.js?v=20261015-menu-guides-2"></script><script src="/pl-services-nav.js?v=20261016-static-menu-1"></script>
+  <script src="/assets/contact-attribution.js?v=1"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -178,26 +176,6 @@
         ? window.crypto.randomUUID()
         : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
       return submissionIdInput.value;
-    };
-
-    const fillLeadContext = () => {
-      let firstTouch = {};
-      try {
-        firstTouch = JSON.parse(window.sessionStorage.getItem("ha_first_touch") || "{}") || {};
-      } catch (error) {
-        firstTouch = {};
-      }
-      const entry = window.HAExpertAnalytics?.contactEntry?.(firstTouch) || {};
-      const setField = (fieldName, value) => {
-        const field = form.querySelector(`input[name="${fieldName}"]`);
-        if (field) {
-          field.value = String(value == null ? "" : value).slice(0, 500);
-        }
-      };
-      setField("page_path", window.location.pathname);
-      setField("landing_page", entry.landing || firstTouch.landing || window.location.pathname);
-      setField("referrer", entry.referrer ?? firstTouch.referrer ?? document.referrer);
-      setField("utm", String(entry.query || "").replace(/^\?/, ""));
     };
 
     const getContactFormEndpoint = () => {
@@ -337,8 +315,9 @@
       try {
         // Ten sam identyfikator przy ponowieniu tej samej treści: Worker i Resend nie zdublują wiadomości.
         const submissionId = getSubmissionId();
-        fillLeadContext();
         const formData = new FormData(form);
+        formData.set("page_path", window.location.pathname);
+        window.HAExpertContactAttribution?.append(formData);
         if (window.HAExpertAnalytics && window.HAExpertAnalytics.isActive()) {
           const anonymousSession = window.HAExpertAnalytics.sessionId();
           if (anonymousSession) {
