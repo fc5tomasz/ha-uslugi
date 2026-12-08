@@ -363,7 +363,7 @@
 
     if (document.querySelector('link[rel="stylesheet"][href^="/guides-mobile.css"]')) {
       const guideBar = document.createElement("script");
-      guideBar.src = new URL("assets/guide-contact-bar.js?v=5", consentScriptUrl).href;
+      guideBar.src = new URL("assets/guide-contact-bar.js?v=6", consentScriptUrl).href;
       document.head.appendChild(guideBar);
     }
   }

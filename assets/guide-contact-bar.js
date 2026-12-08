@@ -2,7 +2,7 @@
   const links = {
     pl: { href: "/pl/#kontakt", mobile: "Potrzebujesz pomocy? Napisz do mnie →" },
     en: { href: "/en/#contact", mobile: "Need help? Get in touch →" },
-    dk: { href: "/dk/#kontakt", mobile: "Brug for hjælp? Kontakt mig gerne →" }
+    dk: { href: "/dk/#kontakt", mobile: "Brug for hjælp? Skriv til mig →" }
   };
   const path = location.pathname.replace(/\/index\.html$/, "/").replace(/\/?$/, "/");
   const language = path.match(/^\/(pl|en|dk)\//)?.[1];
