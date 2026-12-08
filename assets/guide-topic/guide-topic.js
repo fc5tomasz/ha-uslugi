@@ -14,7 +14,7 @@
       submit: "Wyślij propozycję",
       sending: "Wysyłanie...",
       close: "Zamknij",
-      ok: "Dziękuję! Propozycja tematu dotarła.",
+      ok: "Dziękuję za propozycję tematu. Wezmę ją pod uwagę przy planowaniu kolejnych poradników.",
       dryRun: "Test zakończony poprawnie. E-mail i\u00a0Telegram nie zostały wysłane.",
       error: "Nie udało się wysłać propozycji. Spróbuj ponownie lub napisz na kontakt@ha-expert.com.",
     },
@@ -29,7 +29,7 @@
       submit: "Send suggestion",
       sending: "Sending...",
       close: "Close",
-      ok: "Thank you! Your topic suggestion has been received.",
+      ok: "Thank you for suggesting a topic. I will keep it in mind when planning new guides.",
       dryRun: "Test completed. No email or Telegram message was sent.",
       error: "The suggestion could not be sent. Please try again or write to kontakt@ha-expert.com.",
     },
@@ -44,7 +44,7 @@
       submit: "Send forslag",
       sending: "Sender...",
       close: "Luk",
-      ok: "Tak! Dit forslag til et emne er modtaget.",
+      ok: "Tak for dit forslag til et emne. Jeg tager det med i mine overvejelser, når jeg planlægger nye vejledninger.",
       dryRun: "Testen gennemført. Der blev ikke sendt e-mail eller Telegram.",
       error: "Forslaget kunne ikke sendes. Prøv igen, eller skriv til kontakt@ha-expert.com.",
     },
@@ -84,6 +84,7 @@
   document.body.append(dialog);
 
   const form = dialog.querySelector("form");
+  const heading = dialog.querySelector("#guideTopicTitle");
   const statusEl = form.querySelector(".form-status");
   const submitButton = form.querySelector(".guide-topic-submit");
   const done = dialog.querySelector(".guide-topic-done");
@@ -117,6 +118,7 @@
 
   const open = () => {
     if (dialog.open) return;
+    heading.hidden = false;
     form.hidden = false;
     done.hidden = true;
     statusEl.className = "form-status";
@@ -175,7 +177,9 @@
         throw new Error(`Guide topic rejected (${response.status})`);
       }
       // Celowo bez gtag: propozycja tematu nie jest konwersją kontaktu klienta w Google Ads.
-      doneText.textContent = result.dry_run === true ? t.dryRun : t.ok;
+      const isDryRun = result.dry_run === true;
+      doneText.textContent = isDryRun ? t.dryRun : t.ok;
+      heading.hidden = !isDryRun;
       form.reset();
       submissionId = "";
       form.hidden = true;
