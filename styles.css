@@ -522,7 +522,8 @@ nav li a:hover{
   font-size:.88rem;
   background:linear-gradient(135deg, var(--accent), #8ff2cf);
   color:#04291b;
-  box-shadow:0 0 0 1px rgba(18,200,132,.28), 0 18px 34px rgba(18,200,132,.22);
+  --nav-contact-shadow:0 0 0 1px rgba(18,200,132,.28), 0 18px 34px rgba(18,200,132,.22);
+  box-shadow:var(--nav-contact-shadow);
   white-space:nowrap;
 }
 
@@ -3101,10 +3102,80 @@ html[lang="da"] .logo [data-i18n="logo_text"],html[lang="da-DK"] .logo [data-i18
   }
 
   .nav > .nav-cta{
+    position:relative;
     flex-shrink:0;
     gap:7px;
     color:#11372f;
     font:600 14px/1.25 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}
+
+@media (min-width: 1329px) and (forced-colors: none){
+  :root:lang(pl){
+    --nav-contact-width:183.0625;
+    --nav-contact-normal:url("/assets/brand/contact-buttons/contact-pl-normal.svg?v=20261208-contact-svg-1");
+    --nav-contact-active:url("/assets/brand/contact-buttons/contact-pl-active.svg?v=20261208-contact-svg-1");
+  }
+
+  :root:lang(en){
+    --nav-contact-width:161.578125;
+    --nav-contact-normal:url("/assets/brand/contact-buttons/contact-en-normal.svg?v=20261208-contact-svg-1");
+    --nav-contact-active:url("/assets/brand/contact-buttons/contact-en-active.svg?v=20261208-contact-svg-1");
+  }
+
+  :root:lang(da){
+    --nav-contact-width:159.765625;
+    --nav-contact-normal:url("/assets/brand/contact-buttons/contact-dk-normal.svg?v=20261208-contact-svg-1");
+    --nav-contact-active:url("/assets/brand/contact-buttons/contact-dk-active.svg?v=20261208-contact-svg-1");
+  }
+
+  .nav > .nav-cta{
+    background:none;
+    color:transparent;
+    box-shadow:none;
+  }
+
+  .nav > .nav-cta > .nav-contact-icon{
+    visibility:hidden;
+  }
+
+  .nav > .nav-cta::before,
+  .nav > .nav-cta::after{
+    content:"";
+    position:absolute;
+    pointer-events:none;
+  }
+
+  .nav > .nav-cta::before{
+    /* Fit the shadow to the pill inside the SVG's 5px transparent margin. */
+    left:50%;
+    top:50%;
+    width:min(calc(1px * var(--nav-contact-width)), calc((100% + 10px) * (var(--nav-contact-width) / (var(--nav-contact-width) + 10))));
+    aspect-ratio:var(--nav-contact-width) / 44;
+    translate:-50% -50%;
+    border-radius:999px;
+    box-shadow:var(--nav-contact-shadow);
+  }
+
+  .nav > .nav-cta::after{
+    inset:-5px;
+    background:var(--nav-contact-normal) center / contain no-repeat;
+  }
+
+  .nav > .nav-cta[aria-current="location"]::after{
+    background-image:var(--nav-contact-active);
+  }
+}
+
+@media (min-width: 1329px) and (forced-colors: active){
+  .nav > .nav-cta[aria-current="location"]::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    outline:1px solid #8ff2cf;
+    outline-offset:4px;
+    pointer-events:none;
   }
 }
 

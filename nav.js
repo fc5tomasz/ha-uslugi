@@ -375,24 +375,58 @@ const initDesktopSectionNavigation = () => {
   }
 
   const homeLogo = document.querySelector(".nav > .logo");
-  const currentPath = normalizePathname(window.location.pathname);
+  const headerContact = primaryNav.parentElement.querySelector(":scope > .nav-cta");
+  const localContactHash = headerContact?.dataset.desktopContact;
+  const localContactTarget = localContactHash && document.getElementById(localContactHash.slice(1));
+  if (localContactTarget) {
+    headerContact.addEventListener("click", (event) => {
+      if (window.innerWidth <= MOBILE_NAV_BREAKPOINT || event.defaultPrevented ||
+          event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+        return;
+      }
+
+      event.preventDefault();
+      if (window.location.hash === localContactHash) {
+        scrollToAnchorTarget(localContactTarget);
+      } else {
+        window.location.hash = localContactHash;
+      }
+    });
+  }
+
   const sectionLinks = Array.from(
     primaryNav.querySelectorAll(
-      ":scope > ul > li:not(.nav-mobile-cta-item) > a[href*='#']",
+      ":scope > ul > li:not(.nav-mobile-cta-item, .nav-contact-item) > a:is([href*='#'], [data-home-section])",
     ),
   )
     .map((link) => {
-      const targetUrl = new URL(link.href, window.location.href);
-      const target =
-        targetUrl.origin === window.location.origin &&
-        normalizePathname(targetUrl.pathname) === currentPath &&
-        targetUrl.hash
-          ? document.querySelector(targetUrl.hash)
-          : null;
+      const { homeSection } = link.dataset;
+      const target = homeSection ? document.getElementById(homeSection) : getAnchorTarget(link);
+
+      if (target && homeSection) {
+        link.addEventListener("click", (event) => {
+          if (window.innerWidth <= MOBILE_NAV_BREAKPOINT || event.defaultPrevented ||
+              event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+            return;
+          }
+
+          event.preventDefault();
+          if (window.location.hash === `#${homeSection}`) {
+            scrollToAnchorTarget(target);
+          } else {
+            window.location.hash = homeSection;
+          }
+        });
+      }
 
       return target ? { link, target } : null;
     })
     .filter(Boolean);
+
+  const contactTarget = localContactTarget || (headerContact && getAnchorTarget(headerContact));
+  if (contactTarget) {
+    sectionLinks.push({ link: headerContact, target: contactTarget });
+  }
 
   if (!sectionLinks.length) {
     return;
@@ -448,7 +482,9 @@ const initDesktopSectionNavigation = () => {
       null,
     );
 
-    setActiveLink(activeSection?.link || null, !activeSection);
+    const contactHasEnded = activeSection?.link === headerContact &&
+      activeSection.target.getBoundingClientRect().bottom + window.scrollY <= probePosition;
+    setActiveLink(contactHasEnded ? null : activeSection?.link, !localContactTarget && !activeSection);
   };
 
   const requestSectionSync = () => {
