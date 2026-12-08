@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <meta name="author" content="Tomasz Furdal" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="https://ha-expert.com/pl/home-assistant-assist-po-polsku/" />
+  <link rel="alternate" hreflang="pl" href="https://ha-expert.com/pl/home-assistant-assist-po-polsku/" />
+  <link rel="alternate" hreflang="en" href="https://ha-expert.com/en/home-assistant-assist-voice-control/" />
+  <link rel="alternate" hreflang="da" href="https://ha-expert.com/dk/home-assistant-assist-dansk/" />
+  <link rel="alternate" hreflang="x-default" href="https://ha-expert.com/en/home-assistant-assist-voice-control/" />
+  <title>Home Assistant Assist po polsku: sterowanie głosowe krok po kroku</title>
+  <meta name="description" content="Jak uruchomić Assist po polsku na telefonie, jakie komendy przetestować i kiedy warto dołożyć Voice Preview Edition lub lokalne rozpoznawanie mowy." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Home Assistant Assist po polsku: sterowanie głosowe krok po kroku" />
+  <meta property="og:description" content="Jak uruchomić Assist po polsku na telefonie, jakie komendy przetestować i kiedy warto dołożyć Voice Preview Edition lub lokalne rozpoznawanie mowy." />
+  <meta property="og:url" content="https://ha-expert.com/pl/home-assistant-assist-po-polsku/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Home Assistant Assist po polsku: jak uruchomić sterowanie głosowe",
+  "description": "Jak uruchomić Assist po polsku na telefonie, jakie komendy przetestować i kiedy warto dołożyć Voice Preview Edition lub lokalne rozpoznawanie mowy.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://ha-expert.com/#person",
+    "name": "Tomasz Furdal"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://ha-expert.com/#organization",
+    "name": "HA Expert Tomasz Furdal",
+    "url": "https://ha-expert.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ha-expert.com/assets/brand/ha-expert-logo-transparent.png"
+    }
+  },
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ha-expert.com/pl/home-assistant-assist-po-polsku/"
+  },
+  "url": "https://ha-expert.com/pl/home-assistant-assist-po-polsku/",
+  "inLanguage": "pl"
+}
+  </script>
+  <link rel="stylesheet" href="../../styles.css?v=20261208-contact-svg-3" />
+  <link rel="stylesheet" href="/guides-mobile.css?v=20261015-1" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18087588380"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied'
+    });
+  </script>
+  <script src="../../consent.js?v=20261208-header-contact-1"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'AW-18087588380');
+  </script>
+  <link rel="stylesheet" href="/pl-services-nav.css?v=20261015-business-i18n-1" />
+</head>
+<body class="knowledge-page pl-home-bg-test">
+  <header class="scrolled">
+    <div class="nav">
+      <a class="logo" href="/pl/" aria-label="Tomasz Furdal - Home Assistant Expert">
+        <img class="logo-image" src="../../assets/brand/logo-wyciete.png" alt="Tomasz Furdal - Home Assistant Expert" title="Home Assistant Expert - Tomasz Furdal" />
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open menu"><span aria-hidden="true">☰</span></button>
+      <a class="nav-mobile-link about-link" href="/pl/#o-mnie">O mnie</a>
+      <a class="nav-mobile-link contact-link" href="/pl/#kontakt">Kontakt</a>
+      <nav id="primary-nav" aria-label="Primary">
+        <ul>
+
+          <li data-services><a href="/pl/uslugi/" role="button" aria-expanded="false" aria-controls="services-submenu">Usługi</a><ul id="services-submenu" hidden><li><a href="/pl/uslugi/">Zakres usług</a></li><li><a href="/pl/konsultant-home-assistant/">Doradztwo</a></li><li><a href="/pl/uslugi-dla-firm/">Usługi dla firm</a></li></ul></li>
+          <li><a href="/pl/#o-mnie">O mnie</a></li>
+          <li><a href="/pl/#jak-pracuje">Jak pracuję</a></li>
+          <li><a href="/pl/#cennik">Cennik</a></li>
+          <li><a href="/pl/#kontakt">Kontakt</a></li>
+          <li class="nav-secondary-start"><a href="/pl/projekty/">Projekty</a></li>
+          <li><a href="/pl/poradniki/">Poradniki</a></li>
+          <li><a href="/pl/demo/">Demo HA</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" aria-label="Language switch">
+        <a class="lang-btn active" href="/pl/home-assistant-assist-po-polsku/" aria-label="Polski" aria-current="page"><img class="lang-flag" src="../../assets/flags/pl.svg" alt="Polski" /></a>
+        <a class="lang-btn" href="/dk/home-assistant-assist-dansk/" aria-label="Dansk"><img class="lang-flag" src="../../assets/flags/dk.svg" alt="Dansk" /></a>
+        <a class="lang-btn" href="/en/home-assistant-assist-voice-control/" aria-label="English"><img class="lang-flag" src="../../assets/flags/gb.svg" alt="English" /></a>
+      </div>
+      <a class="nav-cta" href="/pl/#kontakt">Bezpłatna ocena</a>
+    </div>
+  </header>
+
+  <div class="mobile-bottom-bar" aria-label="Mobile quick actions">
+    <a class="mobile-bottom-link" href="/pl/#o-mnie">O mnie</a>
+    <a class="mobile-bottom-link" href="/pl/#kontakt">Kontakt</a>
+  </div>
+
+    <main>
+    <section class="section"><a class="demo-back-link" href="/pl/poradniki/"><span aria-hidden="true">←</span> Poradniki</a>
+      <div class="section-label">STEROWANIE GŁOSEM</div>
+      <h1 class="section-title mobile-match-title">Home Assistant Assist po polsku: jak uruchomić sterowanie głosowe</h1>
+      <p class="article-author">Autor: <a href="/pl/#o-mnie">Tomasz Furdal · HA Expert</a></p>
+      <div class="card">
+        <p class="section-subtitle">Assist to wbudowany asystent Home Assistant. Pozwala sterować domem zwykłymi zdaniami, wpisanymi albo wypowiedzianymi.</p>
+        <p class="section-subtitle">Najprościej zacząć od telefonu. Nie potrzebujesz nowego sprzętu, a&nbsp;po kilku minutach wiesz, czy polskie komendy sprawdzają się w&nbsp;Twoim domu.</p>
+        <p class="section-subtitle">W&nbsp;tym poradniku pokazuję, jak uruchomić Assist na telefonie, jak przygotować urządzenia do komend i&nbsp;na co uważać, gdy rozpoznawanie mowy ma działać na Twoim własnym serwerze.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Jak działa Assist?</h2>
+      <div class="card">
+        <p class="section-subtitle">Każda komenda przechodzi kilka etapów. Najpierw mowa zamienia się w&nbsp;tekst. Potem Home Assistant rozpoznaje, o&nbsp;co prosisz, i&nbsp;wykonuje akcję. Na końcu może odpowiedzieć głosem.</p>
+        <p class="section-subtitle">Domyślnie polecenie rozpoznaje sam Home Assistant, na Twoim serwerze. Jeśli podłączysz agenta AI, tę część może przejąć model AI, także działający w&nbsp;chmurze. Zamiana mowy na tekst i&nbsp;tekstu na mowę to osobne elementy. Wybierasz je w&nbsp;ustawieniach asystenta i&nbsp;mogą działać lokalnie albo przez usługę w&nbsp;internecie.</p>
+        <p class="section-subtitle">To ważne przy języku polskim. Polski może działać dobrze w&nbsp;jednym etapie i&nbsp;słabiej w&nbsp;innym. Dlatego warto testować cały tor, a&nbsp;nie tylko jedno ustawienie.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Krok 1: Assist na telefonie</h2>
+      <div class="card">
+        <p class="section-subtitle">Zainstaluj aplikację Home Assistant na telefonie i&nbsp;zaloguj się do swojego serwera. Na dashboardzie, w&nbsp;prawym górnym rogu, znajdziesz ikonę Assist.</p>
+        <p class="section-subtitle">Zacznij od wpisywania komend. Tak sprawdzisz samo rozumienie poleceń, bez wpływu mikrofonu i&nbsp;rozpoznawania mowy.</p>
+        <p class="section-subtitle">Do komend głosowych asystent potrzebuje ustawionego rozpoznawania mowy. Robisz to w&nbsp;ustawieniach asystentów głosowych, gdzie wybierasz też język polski.</p>
+        <p class="section-subtitle">Na Androidzie aplikacja ma także opcję słowa wybudzającego. Wtedy możesz mówić do telefonu bez dotykania ekranu.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Przygotuj urządzenia do komend</h2>
+      <div class="card">
+        <p class="section-subtitle">Assist steruje tylko tym, co mu udostępnisz. W&nbsp;ustawieniach asystentów głosowych wybierasz encje dostępne dla głosu. Nie udostępniaj wszystkiego tylko dlatego, że się da.</p>
+        <p class="section-subtitle">Nazwy mają duże znaczenie. Nazwy techniczne trudno wypowiedzieć naturalnie. Lepiej działają krótkie nazwy, których domownicy i&nbsp;tak używają, oraz poprawnie przypisane pomieszczenia.</p>
+        <p class="section-subtitle">Urządzeniu możesz też dodać aliasy, czyli inne nazwy, pod którymi Assist ma je rozpoznawać. Po polsku mówimy różnie, więc warto sprawdzić kilka form tej samej komendy.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Jakie komendy przetestować na początek</h2>
+      <div class="card">
+        <p class="section-subtitle">Zacznij od prostych poleceń, np. „włącz światło w&nbsp;kuchni”, „wyłącz lampę w&nbsp;salonie” albo „która jest godzina?”.</p>
+        <p class="section-subtitle">Potem sprawdź polecenia dla urządzeń, których naprawdę używasz. Nie każda komenda działa po polsku tak samo dobrze jak po angielsku.</p>
+        <p class="section-subtitle">Gdy komenda głosowa nie działa, wpisz ją tekstem. Jeśli tekst działa, problem jest w&nbsp;rozpoznawaniu mowy. Jeśli nie działa także tekst, sprawdź nazwę urządzenia, pomieszczenie i&nbsp;to, czy encja jest udostępniona.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Rozpoznawanie mowy: Home Assistant Link czy lokalnie?</h2>
+      <div class="card">
+        <p class="section-subtitle">Najprostsza droga to Home Assistant Link, płatna usługa Nabu Casa, wcześniej nazywana Home Assistant Cloud. Zamienia mowę na tekst i&nbsp;tekst na mowę. Obsługuje więcej języków niż opcje lokalne, w&nbsp;tym polski. Urządzeniami nadal steruje Twój Home Assistant.</p>
+        <p class="section-subtitle">Lokalnie masz dwie opcje: Speech-to-Phrase i&nbsp;Whisper. Speech-to-Phrase działa bardzo szybko nawet na słabszym sprzęcie, ale rozumie tylko zdania, które zna. Po polsku jego zakres jest dziś mały. Obejmuje głównie włączanie i&nbsp;wyłączanie urządzeń oraz pytania o&nbsp;godzinę i&nbsp;datę.</p>
+        <p class="section-subtitle">Whisper rozumie swobodniejsze zdania, ale potrzebuje znacznie więcej mocy. Małe modele na Raspberry Pi działają wolno i&nbsp;słabo radzą sobie z&nbsp;polskim. Na mocniejszym mini PC można użyć większego modelu, co zwykle wyraźnie poprawia wynik.</p>
+        <p class="section-subtitle">Do odpowiedzi głosowych lokalnie służy Piper. Ma polskie głosy.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Kiedy dołożyć Voice Preview Edition?</h2>
+      <div class="card">
+        <p class="section-subtitle">Voice Preview Edition to mały głośnik z&nbsp;mikrofonami od twórców Home Assistant. Słowo wybudzające rozpoznaje sam, a&nbsp;resztę komendy przekazuje do Home Assistant.</p>
+        <p class="section-subtitle">Dostępne słowa wybudzające to „Okay Nabu”, „Hey Jarvis” i&nbsp;„Hey Mycroft”. Wybudzasz go więc po angielsku, nawet gdy komendy mówisz po polsku.</p>
+        <p class="section-subtitle">Warto go dołożyć, gdy Assist na telefonie już działa, a&nbsp;polskie komendy są dla Ciebie wystarczające. Samo urządzenie nie poprawi rozpoznawania mowy. Korzysta z&nbsp;tego samego toru, który ustawisz w&nbsp;Home Assistant.</p>
+        <p class="section-subtitle">Słowo „Preview” jest uczciwe. To wciąż wczesna wersja i&nbsp;nie zastąpi w&nbsp;pełni komercyjnych głośników. Wbudowany głośnik służy do odpowiedzi, a&nbsp;do muzyki trzeba podłączyć zewnętrzny. Urządzenie łączy się przez Wi-Fi 2,4 GHz, a&nbsp;zasilacz USB-C trzeba kupić osobno.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Lokalny głos na mini PC: co trzeba przemyśleć</h2>
+      <div class="card">
+        <p class="section-subtitle">W&nbsp;pełni lokalny głos jest możliwy, ale to więcej niż jedno kliknięcie. Trzeba dobrać silnik rozpoznawania mowy i&nbsp;model do mocy sprzętu. Potem trzeba połączyć wszystkie elementy i&nbsp;sprawdzić szybkość oraz trafność na prawdziwych komendach domowników.</p>
+        <p class="section-subtitle">Po polsku zwykle wybierasz między szybkością a&nbsp;zakresem. Speech-to-Phrase odpowiada szybko, ale zrozumie niewiele. Whisper zrozumie więcej, ale na słabszym sprzęcie odpowiada z&nbsp;opóźnieniem.</p>
+        <p class="section-subtitle">Od wersji 2025.10 jedno urządzenie głosowe może mieć dwa słowa wybudzające i&nbsp;dwa osobne tory. Jeden może działać lokalnie dla prostych poleceń, a&nbsp;drugi obsługiwać resztę.</p>
+        <p class="section-subtitle">Jeśli Home Assistant działa na Raspberry Pi, a&nbsp;chcesz używać Whisper lokalnie, są dwie drogi. Możesz przenieść cały system na mini PC albo uruchomić rozpoznawanie mowy na innym komputerze w&nbsp;sieci. Przeniesienie opisuję w&nbsp;poradniku <a href="/pl/home-assistant-na-pc-mini-pc-laptopie/">Home Assistant na PC, mini PC i&nbsp;laptopie: instalacja od podstaw</a>.</p>
+        <p class="section-subtitle">Jeśli utkniesz na doborze modelu albo opóźnieniach, mogę to <a href="/pl/#kontakt" style="color:var(--accent-2)" data-guide-inline-contact>sprawdzić zdalnie</a> na Twoim systemie.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Na co uważać</h2>
+      <div class="card">
+        <p class="section-subtitle">Głos to wygodny dodatek, ale nie powinien być jedynym sposobem sterowania ważnymi urządzeniami. Przy zamkach, alarmie i&nbsp;ogrzewaniu zastanów się, czy w&nbsp;ogóle chcesz udostępniać je głosowi.</p>
+        <p class="section-subtitle">Jeśli Assist ma rozumieć swobodniejsze wypowiedzi, można podłączyć agenta AI. Opisuję to w&nbsp;poradniku <a href="/pl/ai-home-assistant/">AI w&nbsp;Home Assistant</a>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">POMOC</div>
+      <h2 class="section-title mobile-match-title">Chcesz, żeby Assist po polsku działał w&nbsp;Twoim domu?</h2>
+      <div class="card">
+        <p class="section-subtitle">Pomogę dobrać rozwiązanie do Twojego sprzętu i&nbsp;sposobu, w&nbsp;jaki mówią domownicy. Mogę uporządkować nazwy i&nbsp;udostępnione urządzenia, ustawić rozpoznawanie mowy oraz skonfigurować Voice Preview Edition. Zakres i&nbsp;cenę ustalamy przed startem.</p>
+        <a class="knowledge-help-link" href="/pl/#kontakt"><span class="knowledge-help-accent">→ Zapraszam do kontaktu</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-company"><span>HA Expert · CVR 46751205</span><span>Mosevej 2, 8620 Kjellerup</span><a href="mailto:kontakt@ha-expert.com">kontakt@ha-expert.com</a><span class="footer-company__desc">Zdalna konfiguracja, integracje i wsparcie Home Assistant.</span></div><div class="footer-inner">
+      <span>© <span id="year"></span> Tomasz Furdal · Home Assistant &amp; Integracje</span>
+      <span>Płatności: przelew bankowy · BLIK · MobilePay · Revolut · PayPal</span><a class="footer-privacy-link" href="/pl/polityka-prywatnosci/">Polityka prywatności</a>
+    </div>
+  </footer>
+
+  <script src="../../nav.js?v=20261208-service-contact-2"></script><script src="/pl-services-nav.js?v=20261016-static-menu-1"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -149,6 +149,13 @@
       "measured": true
     },
     {
+      "path": "/pl/home-assistant-assist-po-polsku/",
+      "language": "PL",
+      "category": "guides",
+      "title": "Home Assistant Assist po polsku: jak uruchomić sterowanie głosowe",
+      "measured": true
+    },
+    {
       "path": "/pl/home-assistant-bez-internetu/",
       "language": "PL",
       "category": "guides",
@@ -524,6 +531,13 @@
       "language": "EN",
       "category": "guides",
       "title": "Home Assistant 2026.9 not working correctly after the update? Here's what's going on",
+      "measured": true
+    },
+    {
+      "path": "/en/home-assistant-assist-voice-control/",
+      "language": "EN",
+      "category": "guides",
+      "title": "Home Assistant Assist: how to set up voice control",
       "measured": true
     },
     {
@@ -937,6 +951,13 @@
       "language": "DK",
       "category": "guides",
       "title": "Virker Home Assistant 2026.9 ikke korrekt efter opdateringen? Se, hvad der sker",
+      "measured": true
+    },
+    {
+      "path": "/dk/home-assistant-assist-dansk/",
+      "language": "DK",
+      "category": "guides",
+      "title": "Home Assistant Assist på dansk: sådan kommer du i gang med stemmestyring",
       "measured": true
     },
     {

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <meta name="author" content="Tomasz Furdal" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="https://ha-expert.com/dk/home-assistant-assist-dansk/" />
+  <link rel="alternate" hreflang="pl" href="https://ha-expert.com/pl/home-assistant-assist-po-polsku/" />
+  <link rel="alternate" hreflang="en" href="https://ha-expert.com/en/home-assistant-assist-voice-control/" />
+  <link rel="alternate" hreflang="da" href="https://ha-expert.com/dk/home-assistant-assist-dansk/" />
+  <link rel="alternate" hreflang="x-default" href="https://ha-expert.com/en/home-assistant-assist-voice-control/" />
+  <title>Home Assistant Assist på dansk: stemmestyring trin for trin</title>
+  <meta name="description" content="Sådan sætter du Assist op på dansk på telefonen, hvilke kommandoer du skal teste først, og hvornår Voice Preview Edition eller lokal talegenkendelse giver mening." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Home Assistant Assist på dansk: stemmestyring trin for trin" />
+  <meta property="og:description" content="Sådan sætter du Assist op på dansk på telefonen, hvilke kommandoer du skal teste først, og hvornår Voice Preview Edition eller lokal talegenkendelse giver mening." />
+  <meta property="og:url" content="https://ha-expert.com/dk/home-assistant-assist-dansk/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Home Assistant Assist på dansk: sådan kommer du i gang med stemmestyring",
+  "description": "Sådan sætter du Assist op på dansk på telefonen, hvilke kommandoer du skal teste først, og hvornår Voice Preview Edition eller lokal talegenkendelse giver mening.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://ha-expert.com/#person",
+    "name": "Tomasz Furdal"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://ha-expert.com/#organization",
+    "name": "HA Expert Tomasz Furdal",
+    "url": "https://ha-expert.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ha-expert.com/assets/brand/ha-expert-logo-transparent.png"
+    }
+  },
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ha-expert.com/dk/home-assistant-assist-dansk/"
+  },
+  "url": "https://ha-expert.com/dk/home-assistant-assist-dansk/",
+  "inLanguage": "da"
+}
+  </script>
+  <link rel="stylesheet" href="../../styles.css?v=20261208-contact-svg-3" />
+  <link rel="stylesheet" href="/guides-mobile.css?v=20261015-1" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18087588380"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied'});</script>
+<script src="../../consent.js?v=20261208-header-contact-1"></script>
+<script>gtag('js',new Date());gtag('config','AW-18087588380');</script>
+  <link rel="stylesheet" href="/pl-services-nav.css?v=20261015-business-i18n-1" />
+</head>
+<body class="knowledge-page pl-home-bg-test">
+  <header class="scrolled">
+    <div class="nav">
+      <a class="logo" href="/dk/" aria-label="Tomasz Furdal - Home Assistant Expert">
+        <img class="logo-image" src="../../assets/brand/logo-wyciete.png" alt="Tomasz Furdal - Home Assistant Expert" title="Home Assistant Expert - Tomasz Furdal" />
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Åbn menu"><span aria-hidden="true">☰</span></button>
+      <a class="nav-mobile-link about-link" href="/dk/#om-mig">Om mig</a>
+      <a class="nav-mobile-link contact-link" href="/dk/#kontakt">Kontakt</a>
+      <nav id="primary-nav" aria-label="Primær navigation">
+        <ul>
+
+          <li data-services><a href="/dk/ydelser/" role="button" aria-expanded="false" aria-controls="services-submenu">Ydelser</a><ul id="services-submenu" hidden><li><a href="/dk/ydelser/">Ydelser</a></li><li><a href="/dk/home-assistant-konsulent/">Rådgivning</a></li><li><a href="/dk/ydelser-til-virksomheder/">Ydelser til virksomheder</a></li></ul></li>
+          <li><a href="/dk/#om-mig">Om mig</a></li>
+          <li><a href="/dk/#saadan-arbejder-jeg">Sådan arbejder jeg</a></li>
+          <li><a href="/dk/#priser">Priser</a></li>
+          <li><a href="/dk/#kontakt">Kontakt</a></li>
+          <li class="nav-secondary-start"><a href="/dk/projekter/">Projekter</a></li>
+          <li><a href="/dk/vejledninger/">Vejledninger</a></li>
+          <li><a href="/dk/demo/">HA-demo</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" aria-label="Sprogvalg">
+        <a class="lang-btn" href="/pl/home-assistant-assist-po-polsku/" aria-label="Polski"><img class="lang-flag" src="../../assets/flags/pl.svg" alt="Polski" /></a>
+        <a class="lang-btn active" href="/dk/home-assistant-assist-dansk/" aria-label="Dansk" aria-current="page"><img class="lang-flag" src="../../assets/flags/dk.svg" alt="Dansk" /></a>
+        <a class="lang-btn" href="/en/home-assistant-assist-voice-control/" aria-label="English"><img class="lang-flag" src="../../assets/flags/gb.svg" alt="English" /></a>
+      </div>
+      <a class="nav-cta" href="/dk/#kontakt">Gratis vurdering</a>
+    </div>
+  </header>
+
+  <div class="mobile-bottom-bar" aria-label="Hurtige mobilhandlinger">
+    <a class="mobile-bottom-link" href="/dk/#om-mig">Om mig</a>
+    <a class="mobile-bottom-link" href="/dk/#kontakt">Kontakt</a>
+  </div>
+
+  <main>
+    <section class="section"><a class="demo-back-link" href="/dk/vejledninger/"><span aria-hidden="true">←</span> Vejledninger</a>
+      <div class="section-label">STEMMESTYRING</div>
+      <h1 class="section-title mobile-match-title">Home Assistant Assist på dansk: sådan kommer du i gang med stemmestyring</h1>
+      <p class="article-author">Forfatter: <a href="/dk/#om-mig">Tomasz Furdal · HA Expert</a></p>
+      <div class="card">
+        <p class="section-subtitle">Assist er den indbyggede assistent i Home Assistant. Med den styrer du hjemmet med almindelige sætninger, som du enten skriver eller siger.</p>
+        <p class="section-subtitle">Det er nemmest at starte på telefonen. Du behøver ikke nyt udstyr, og efter få minutter ved du, om danske kommandoer fungerer i dit hjem.</p>
+        <p class="section-subtitle">I denne vejledning viser jeg, hvordan du sætter Assist op på telefonen, hvordan du gør dine enheder klar til kommandoer, og hvad du skal være opmærksom på, hvis talegenkendelsen skal køre på din egen server.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Hvordan fungerer Assist?</h2>
+      <div class="card">
+        <p class="section-subtitle">En kommando går gennem flere trin. Først bliver din tale lavet om til tekst. Derefter finder Home Assistant ud af, hvad du beder om, og udfører handlingen. Til sidst kan den svare med stemme.</p>
+        <p class="section-subtitle">Som standard er det din egen Home Assistant, der forstår kommandoen. Hvis du kobler en AI-agent på, kan en AI-model overtage den del, også en model i skyen. Tale til tekst og tekst til tale er separate dele. Du vælger dem i indstillingerne for assistenten, og de kan køre lokalt eller via en tjeneste på internettet.</p>
+        <p class="section-subtitle">Det er vigtigt på dansk. Dansk kan fungere godt i ét trin og dårligere i et andet. Derfor bør du teste hele kæden og ikke kun én indstilling.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Trin 1: Assist på telefonen</h2>
+      <div class="card">
+        <p class="section-subtitle">Installer Home Assistant-appen på telefonen, og log ind på din server. På dashboardet finder du Assist-ikonet øverst til højre.</p>
+        <p class="section-subtitle">Start med at skrive kommandoerne. Så tester du, om Assist forstår dem, uden at mikrofonen og talegenkendelsen spiller ind.</p>
+        <p class="section-subtitle">Før du kan give kommandoer med stemmen, skal assistenten have talegenkendelse. Det sætter du op i indstillingerne for stemmeassistenter, hvor du også vælger dansk.</p>
+        <p class="section-subtitle">På Android har appen også et vækkeord. Så kan du tale til telefonen uden at røre skærmen.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Gør dine enheder klar til kommandoer</h2>
+      <div class="card">
+        <p class="section-subtitle">Assist kan kun styre det, du giver adgang til. I indstillingerne for stemmeassistenter vælger du, hvilke entiteter stemmen må bruge. Del ikke alt, bare fordi du kan.</p>
+        <p class="section-subtitle">Navnene betyder meget. Tekniske navne er svære at sige naturligt. Korte navne, som familien alligevel bruger, og rigtigt tildelte områder fungerer meget bedre.</p>
+        <p class="section-subtitle">Du kan også give en enhed aliasser, altså andre navne, som Assist skal kende den under. Vi formulerer os forskelligt, så test gerne flere udgaver af den samme kommando.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Hvilke kommandoer skal du teste først?</h2>
+      <div class="card">
+        <p class="section-subtitle">Start med enkle kommandoer som „tænd lyset i køkkenet“, „sluk lampen i stuen“ eller „hvad er klokken?“.</p>
+        <p class="section-subtitle">Test derefter kommandoer til de enheder, du faktisk bruger. Ikke alle kommandoer fungerer lige så godt på dansk som på engelsk.</p>
+        <p class="section-subtitle">Hvis en stemmekommando ikke virker, så skriv den i stedet. Virker den skrevet, ligger problemet i talegenkendelsen. Virker den heller ikke skrevet, så tjek enhedens navn, området, og om entiteten er delt med Assist.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Talegenkendelse: Home Assistant Link eller lokalt?</h2>
+      <div class="card">
+        <p class="section-subtitle">Den nemmeste løsning er Home Assistant Link, en betalt tjeneste fra Nabu Casa, som tidligere hed Home Assistant Cloud. Den laver tale om til tekst og tekst om til tale. Den understøtter flere sprog end de lokale løsninger, også dansk. Det er stadig din egen Home Assistant, der styrer enhederne.</p>
+        <p class="section-subtitle">Lokalt har Home Assistant to løsninger til talegenkendelse: Speech-to-Phrase og Whisper. Speech-to-Phrase er meget hurtig, men den understøtter i dag ikke dansk. På dansk er Whisper derfor den lokale mulighed.</p>
+        <p class="section-subtitle">Whisper forstår friere sætninger, men den kræver meget mere regnekraft. Små modeller på en Raspberry Pi er langsomme og laver flere fejl. På en kraftigere mini-pc kan du bruge en større model, og det giver som regel et klart bedre resultat.</p>
+        <p class="section-subtitle">Til lokale stemmesvar bruger Home Assistant Piper, som kan tale dansk.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Hvornår giver Voice Preview Edition mening?</h2>
+      <div class="card">
+        <p class="section-subtitle">Voice Preview Edition er en lille højttaler med mikrofoner fra holdet bag Home Assistant. Den genkender selv vækkeordet og sender resten af kommandoen videre til Home Assistant.</p>
+        <p class="section-subtitle">Vækkeordene er „Okay Nabu“, „Hey Jarvis“ og „Hey Mycroft“. Du vækker den altså på engelsk, også selvom du giver kommandoerne på dansk.</p>
+        <p class="section-subtitle">Den giver mening, når Assist allerede virker på telefonen, og du er tilfreds med de danske kommandoer. Enheden gør ikke i sig selv talegenkendelsen bedre. Den bruger den samme kæde, som du har sat op i Home Assistant.</p>
+        <p class="section-subtitle">Ordet „Preview“ er ærligt. Det er stadig en tidlig version, og den erstatter ikke helt kommercielle højttalere. Den indbyggede højttaler er beregnet til svar, så til musik skal du tilslutte en ekstern højttaler. Enheden bruger 2,4 GHz wifi, og USB-C-oplader og kabel følger ikke med.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Lokal stemmestyring på en mini-pc: hvad skal du overveje?</h2>
+      <div class="card">
+        <p class="section-subtitle">Helt lokal stemmestyring er mulig, men det kræver mere end et enkelt klik. Du skal vælge en Whisper-model, der passer til din hardware. Derefter skal alle dele forbindes, og du skal teste hastighed og præcision med de kommandoer, familien faktisk bruger.</p>
+        <p class="section-subtitle">På dansk handler det især om regnekraft. En større model forstår mere, men på svag hardware svarer den med forsinkelse.</p>
+        <p class="section-subtitle">Fra version 2025.10 kan en stemmeenhed have to vækkeord og to separate kæder. Den ene kan for eksempel køre helt lokalt, mens den anden bruger Home Assistant Link.</p>
+        <p class="section-subtitle">Kører din Home Assistant på en Raspberry Pi, og vil du bruge Whisper lokalt, er der to veje. Du kan flytte hele systemet til en mini-pc, eller du kan køre talegenkendelsen på en anden computer på netværket. Flytningen beskriver jeg i vejledningen <a href="/dk/home-assistant-paa-pc-mini-pc-baerbar/">Home Assistant på PC, mini-PC eller bærbar: installation fra bunden</a>.</p>
+        <p class="section-subtitle">Hvis du sidder fast med valg af model eller forsinkelser, kan jeg <a href="/dk/#kontakt" style="color:var(--accent-2)" data-guide-inline-contact>kigge på det via fjernadgang</a> til dit system.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Hvad skal du være opmærksom på?</h2>
+      <div class="card">
+        <p class="section-subtitle">Stemmestyring er praktisk, men den bør ikke være den eneste måde at styre vigtige enheder på. Ved låse, alarm og varme bør du overveje, om de overhovedet skal kunne styres med stemmen.</p>
+        <p class="section-subtitle">Skal Assist forstå friere formuleringer, kan du koble en AI-agent på. Det beskriver jeg i vejledningen <a href="/dk/ai-home-assistant/">AI i Home Assistant</a>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">HJÆLP</div>
+      <h2 class="section-title mobile-match-title">Vil du have Assist på dansk til at virke i dit hjem?</h2>
+      <div class="card">
+        <p class="section-subtitle">Jeg hjælper med at vælge en løsning, der passer til jeres hardware og den måde, I taler på derhjemme. Jeg kan rydde op i navne og delte enheder, sætte talegenkendelse op og konfigurere Voice Preview Edition. Omfang og pris aftaler vi, før vi går i gang.</p>
+        <a class="knowledge-help-link" href="/dk/#kontakt"><span class="knowledge-help-accent">→ Kontakt mig gerne</span></a>
+      </div>
+    </section>
+  </main>
+
+
+  <footer>
+    <div class="footer-company"><span>HA Expert · CVR 46751205</span><span>Mosevej 2, 8620 Kjellerup</span><a href="mailto:kontakt@ha-expert.com">kontakt@ha-expert.com</a><span class="footer-company__desc">Fjernkonfiguration, integrationer og support til Home Assistant.</span></div><div class="footer-inner">
+      <span>© <span id="year"></span> Tomasz Furdal · Home Assistant &amp; Integrationer</span>
+      <span>Betaling: bankoverførsel · MobilePay · BLIK · Revolut · PayPal</span><a class="footer-privacy-link" href="/dk/privatlivspolitik/">Privatlivspolitik</a>
+    </div>
+  </footer>
+
+  <script src="../../nav.js?v=20261208-service-contact-2"></script><script src="/pl-services-nav.js?v=20261016-static-menu-1"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <meta name="author" content="Tomasz Furdal" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="https://ha-expert.com/en/home-assistant-assist-voice-control/" />
+  <link rel="alternate" hreflang="pl" href="https://ha-expert.com/pl/home-assistant-assist-po-polsku/" />
+  <link rel="alternate" hreflang="en" href="https://ha-expert.com/en/home-assistant-assist-voice-control/" />
+  <link rel="alternate" hreflang="da" href="https://ha-expert.com/dk/home-assistant-assist-dansk/" />
+  <link rel="alternate" hreflang="x-default" href="https://ha-expert.com/en/home-assistant-assist-voice-control/" />
+  <title>Home Assistant Assist voice control: step-by-step setup</title>
+  <meta name="description" content="How to set up Assist on your phone, which voice commands to test first, and when Voice Preview Edition or local speech recognition makes sense." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Home Assistant Assist voice control: step-by-step setup" />
+  <meta property="og:description" content="How to set up Assist on your phone, which voice commands to test first, and when Voice Preview Edition or local speech recognition makes sense." />
+  <meta property="og:url" content="https://ha-expert.com/en/home-assistant-assist-voice-control/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Home Assistant Assist: how to set up voice control",
+  "description": "How to set up Assist on your phone, which voice commands to test first, and when Voice Preview Edition or local speech recognition makes sense.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://ha-expert.com/#person",
+    "name": "Tomasz Furdal"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://ha-expert.com/#organization",
+    "name": "HA Expert Tomasz Furdal",
+    "url": "https://ha-expert.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ha-expert.com/assets/brand/ha-expert-logo-transparent.png"
+    }
+  },
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ha-expert.com/en/home-assistant-assist-voice-control/"
+  },
+  "url": "https://ha-expert.com/en/home-assistant-assist-voice-control/",
+  "inLanguage": "en"
+}
+  </script>
+  <link rel="stylesheet" href="../../styles.css?v=20261208-contact-svg-3" />
+  <link rel="stylesheet" href="/guides-mobile.css?v=20261015-1" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18087588380"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied'});</script>
+<script src="../../consent.js?v=20261208-header-contact-1"></script>
+<script>gtag('js',new Date());gtag('config','AW-18087588380');</script>
+  <link rel="stylesheet" href="/pl-services-nav.css?v=20261015-business-i18n-1" />
+</head>
+<body class="knowledge-page pl-home-bg-test">
+  <header class="scrolled">
+    <div class="nav">
+      <a class="logo" href="/en/" aria-label="Tomasz Furdal - Home Assistant Expert">
+        <img class="logo-image" src="../../assets/brand/logo-wyciete.png" alt="Tomasz Furdal - Home Assistant Expert" title="Home Assistant Expert - Tomasz Furdal" />
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open menu"><span aria-hidden="true">☰</span></button>
+      <a class="nav-mobile-link about-link" href="/en/#about-me">About me</a>
+      <a class="nav-mobile-link contact-link" href="/en/#contact">Contact</a>
+      <nav id="primary-nav" aria-label="Primary">
+        <ul>
+
+          <li data-services><a href="/en/services/" role="button" aria-expanded="false" aria-controls="services-submenu">Services</a><ul id="services-submenu" hidden><li><a href="/en/services/">Services</a></li><li><a href="/en/home-assistant-consultant/">Consulting</a></li><li><a href="/en/services-for-businesses/">Services for businesses</a></li></ul></li>
+          <li><a href="/en/#about-me">About me</a></li>
+          <li><a href="/en/#how-i-work">How I work</a></li>
+          <li><a href="/en/#pricing">Pricing</a></li>
+          <li><a href="/en/#contact">Contact</a></li>
+          <li class="nav-secondary-start"><a href="/en/projects/">Projects</a></li>
+          <li><a href="/en/guides/">Guides</a></li>
+          <li><a href="/en/demo/">HA demo</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" aria-label="Language switch">
+        <a class="lang-btn" href="/pl/home-assistant-assist-po-polsku/" aria-label="Polski"><img class="lang-flag" src="../../assets/flags/pl.svg" alt="Polski" /></a>
+        <a class="lang-btn" href="/dk/home-assistant-assist-dansk/" aria-label="Dansk"><img class="lang-flag" src="../../assets/flags/dk.svg" alt="Dansk" /></a>
+        <a class="lang-btn active" href="/en/home-assistant-assist-voice-control/" aria-label="English" aria-current="page"><img class="lang-flag" src="../../assets/flags/gb.svg" alt="English" /></a>
+      </div>
+      <a class="nav-cta" href="/en/#contact">Free assessment</a>
+    </div>
+  </header>
+
+  <div class="mobile-bottom-bar" aria-label="Mobile quick actions">
+    <a class="mobile-bottom-link" href="/en/#about-me">About me</a>
+    <a class="mobile-bottom-link" href="/en/#contact">Contact</a>
+  </div>
+
+  <main>
+    <section class="section"><a class="demo-back-link" href="/en/guides/"><span aria-hidden="true">←</span> Guides</a>
+      <div class="section-label">VOICE CONTROL</div>
+      <h1 class="section-title mobile-match-title">Home Assistant Assist: how to set up voice control</h1>
+      <p class="article-author">Author: <a href="/en/#about-me">Tomasz Furdal · HA Expert</a></p>
+      <div class="card">
+        <p class="section-subtitle">Assist is the built-in assistant in Home Assistant. It lets you control your home with ordinary sentences, typed or spoken.</p>
+        <p class="section-subtitle">The easiest place to start is your phone. You do not need any new hardware, and within a few minutes you will know whether voice commands work well in your home.</p>
+        <p class="section-subtitle">In this guide, I show you how to set up Assist on your phone, how to prepare your devices for commands, and what to consider if speech recognition should run on your own server.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">How does Assist work?</h2>
+      <div class="card">
+        <p class="section-subtitle">Every command goes through several stages. First, your speech is turned into text. Then Home Assistant works out what you are asking for and carries out the action. Finally, it can reply with a voice.</p>
+        <p class="section-subtitle">By default, Home Assistant works out the command itself, on your own server. If you connect an AI agent, an AI model can take over this part, including one running in the cloud. Speech-to-text and text-to-speech are separate parts. You choose them in the assistant settings, and they can run locally or through an online service.</p>
+        <p class="section-subtitle">This matters if you want everything to run locally. Each part has its own hardware and language requirements, so it is worth testing the whole chain, not just one setting.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Step 1: Assist on your phone</h2>
+      <div class="card">
+        <p class="section-subtitle">Install the Home Assistant app on your phone and log in to your server. On the dashboard, you will find the Assist icon in the top right corner.</p>
+        <p class="section-subtitle">Start by typing your commands. This tests whether Assist understands them, without the microphone or speech recognition getting in the way.</p>
+        <p class="section-subtitle">For voice commands, the assistant needs speech recognition. You set this up in the voice assistant settings, where you also choose the language.</p>
+        <p class="section-subtitle">On Android, the app also offers a wake word. You can then talk to your phone without touching the screen.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Get your devices ready for voice commands</h2>
+      <div class="card">
+        <p class="section-subtitle">Assist can only control what you expose to it. In the voice assistant settings, you choose which entities voice commands can use. Do not expose everything just because you can.</p>
+        <p class="section-subtitle">Names matter a lot. Technical names are hard to say naturally. Short names that your household already uses, and correctly assigned areas, work much better.</p>
+        <p class="section-subtitle">You can also give a device aliases, which are other names Assist will recognise it by. People phrase things differently, so test a few versions of the same command.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Which commands should you test first?</h2>
+      <div class="card">
+        <p class="section-subtitle">Start with simple commands such as "turn on the kitchen lights", "turn off the living room lamp" or "what time is it?".</p>
+        <p class="section-subtitle">Then test commands for the devices you actually use. Not every device type is supported in the same way, so check the ones that matter to you.</p>
+        <p class="section-subtitle">If a voice command does not work, type it instead. If the typed command works, the problem is speech recognition. If it does not work when typed either, check the device name, the area and whether the entity is exposed to Assist.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Speech recognition: Home Assistant Link or local?</h2>
+      <div class="card">
+        <p class="section-subtitle">The simplest option is Home Assistant Link, a paid service from Nabu Casa that was previously called Home Assistant Cloud. It handles speech-to-text and text-to-speech. Your own Home Assistant still controls your devices.</p>
+        <p class="section-subtitle">Locally, there are two options: Speech-to-Phrase and Whisper. Speech-to-Phrase is very fast, even on modest hardware, but it only understands sentences it already knows. In English, it covers most everyday home control, including lights, brightness, timers, weather, temperature, scenes and scripts.</p>
+        <p class="section-subtitle">Whisper understands freer sentences, but it needs much more processing power. Small models on a Raspberry Pi are slow. On a more powerful mini PC, you can use a larger model, which usually gives clearly better results. Whisper is also the better choice if you plan to connect an AI agent.</p>
+        <p class="section-subtitle">For local voice replies, Home Assistant uses Piper.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">When does Voice Preview Edition make sense?</h2>
+      <div class="card">
+        <p class="section-subtitle">Voice Preview Edition is a small speaker with microphones from the team behind Home Assistant. It detects the wake word itself and passes the rest of the command to Home Assistant.</p>
+        <p class="section-subtitle">The available wake words are "Okay Nabu", "Hey Jarvis" and "Hey Mycroft".</p>
+        <p class="section-subtitle">It makes sense once Assist already works on your phone and you are happy with the results. The device does not improve speech recognition on its own. It uses the same chain you set up in Home Assistant.</p>
+        <p class="section-subtitle">The word "Preview" is honest. It is still an early version and does not fully replace commercial smart speakers. The built-in speaker is meant for replies, so for music you need to connect an external speaker. The device uses 2.4 GHz Wi-Fi, and the USB-C charger and cable are not included.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">Local voice on a mini PC: what to consider</h2>
+      <div class="card">
+        <p class="section-subtitle">Fully local voice control is possible, but it takes more than one click. You need to match the speech recognition engine and model to your hardware. Then you need to connect all the parts and test speed and accuracy with the commands your household actually uses.</p>
+        <p class="section-subtitle">In practice, you choose between speed and flexibility. Speech-to-Phrase replies quickly but only understands known sentences. Whisper understands more, but it responds with a delay on weaker hardware.</p>
+        <p class="section-subtitle">Since version 2025.10, a voice device can have two wake words and two separate chains. For example, one can run fully locally for simple commands, while the other handles everything else.</p>
+        <p class="section-subtitle">If Home Assistant runs on a Raspberry Pi and you want to use Whisper locally, you have two options. You can move the whole system to a mini PC, or you can run speech recognition on another computer on your network. I describe the move in the guide <a href="/en/home-assistant-on-pc-mini-pc-laptop/">Home Assistant on a PC, mini PC or laptop: installation from scratch</a>.</p>
+        <p class="section-subtitle">If you get stuck choosing a model or dealing with delays, I can <a href="/en/#contact" style="color:var(--accent-2)" data-guide-inline-contact>check it remotely</a> on your system.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title mobile-match-title">What to keep in mind</h2>
+      <div class="card">
+        <p class="section-subtitle">Voice is a convenient extra, but it should not be the only way to control important devices. For locks, alarms and heating, think carefully about whether voice should control them at all.</p>
+        <p class="section-subtitle">If you want Assist to understand freer requests, you can connect an AI agent. I describe this in the guide <a href="/en/ai-home-assistant/">AI in Home Assistant</a>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">HELP</div>
+      <h2 class="section-title mobile-match-title">Want Assist to work properly in your home?</h2>
+      <div class="card">
+        <p class="section-subtitle">I can help you choose a setup that fits your hardware and the way your household speaks. I can tidy up names and exposed devices, set up speech recognition and configure Voice Preview Edition. We agree the scope and price before we start.</p>
+        <a class="knowledge-help-link" href="/en/#contact"><span class="knowledge-help-accent">→ Get in touch</span></a>
+      </div>
+    </section>
+  </main>
+
+
+  <footer>
+    <div class="footer-company"><span>HA Expert · CVR 46751205</span><span>Mosevej 2, 8620 Kjellerup</span><a href="mailto:kontakt@ha-expert.com">kontakt@ha-expert.com</a><span class="footer-company__desc">Remote configuration, integrations and support for Home Assistant.</span></div><div class="footer-inner">
+      <span>© <span id="year"></span> Tomasz Furdal · Home Assistant &amp; Integrations</span>
+      <span>Payments: bank transfer · PayPal · Revolut · MobilePay · BLIK</span><a class="footer-privacy-link" href="/en/privacy-policy/">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script src="../../nav.js?v=20261208-service-contact-2"></script><script src="/pl-services-nav.js?v=20261016-static-menu-1"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
