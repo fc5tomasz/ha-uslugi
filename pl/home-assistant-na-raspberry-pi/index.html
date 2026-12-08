@@ -30,11 +30,12 @@
   "url":"https://ha-expert.com/pl/home-assistant-na-raspberry-pi/","inLanguage":"pl"
 }
   </script>
-  <link rel="stylesheet" href="../../styles.css?v=20261015-menu-guides-2" />
+  <link rel="stylesheet" href="../../styles.css?v=20261208-desktop-contact-1" />
   <link rel="stylesheet" href="/guides-mobile.css?v=20261015-1" />
+  <link rel="stylesheet" href="/assets/guide-topic-cards.css?v=20261208-2" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18087588380"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied'});</script>
-  <script src="../../consent.js?v=20261129-ads-attribution-v2"></script>
+  <script src="../../consent.js?v=20261208-header-contact-1"></script>
   <script>gtag('js',new Date());gtag('config','AW-18087588380');</script>
   <link rel="stylesheet" href="/pl-services-nav.css?v=20261015-business-i18n-1" />
 </head>
@@ -70,8 +71,10 @@
     </div></section>
 
     <section class="section" id="sprzet"><div class="section-label">LISTA SPRZĘTU</div><h2 class="section-title mobile-match-title">Co będzie potrzebne?</h2><div class="services-grid services-grid-primary">
+      <div class="card guide-topic-card">
       <article class="card"><h3>Oficjalne minimum</h3><ul><li>Raspberry Pi 4 albo Raspberry Pi 5 z&nbsp;co najmniej 2 GB RAM,</li><li>prawidłowy zasilacz dla konkretnego modelu,</li><li>karta microSD co najmniej 32 GB, najlepiej klasy A2,</li><li>czytnik kart microSD,</li><li>przewód Ethernet,</li><li>komputer z&nbsp;Windows, macOS albo Linuxem.</li></ul></article>
       <article class="card"><h3>Praktyczna rekomendacja HA Expert</h3><ul><li>4 GB RAM jako rozsądny wybór dla typowego systemu,</li><li>markowa karta A2 lub high endurance,</li><li>obudowa i&nbsp;właściwe chłodzenie, szczególnie dla Pi 5,</li><li>stabilne połączenie Ethernet,</li><li>regularne kopie przechowywane także poza Raspberry Pi.</li></ul><p><strong>4 GB nie jest oficjalnym minimum.</strong> To praktyczna rekomendacja zapewniająca zapas na rozwój.</p></article>
+      </div>
     </div></section>
 
     <section class="section" id="nosnik"><div class="section-label">NOŚNIK</div><h2 class="section-title mobile-match-title">Karta microSD czy SSD?</h2><div class="card">
@@ -111,10 +114,12 @@
     </ol></div></section>
 
     <section class="section" id="problemy"><div class="section-label">DIAGNOSTYKA</div><h2 class="section-title mobile-match-title">Typowe problemy podczas instalacji</h2><div class="services-grid">
+      <div class="card guide-topic-card">
       <article class="card"><h3><code>homeassistant.local</code> się nie otwiera</h3><p>Sprawdź zasilanie i&nbsp;diody, oba końce Ethernetu, internet i&nbsp;czy komputer jest w&nbsp;tej samej sieci. Spróbuj <code>homeassistant:8123</code> oraz adresu IP z&nbsp;routera. Jeśli Pi nie pojawia się w&nbsp;DHCP, ponownie zapisz obraz, sprawdź inną kartę, a&nbsp;na końcu podłącz monitor HDMI i&nbsp;odczytaj komunikaty startowe.</p></article>
       <article class="card"><h3>Raspberry Pi nie startuje</h3><p>Sprawdź zasilacz, zgodność obrazu z&nbsp;Pi 4 lub Pi 5 i&nbsp;wynik weryfikacji nośnika. Zapisz kartę ponownie i&nbsp;upewnij się, że przypadkiem nie wybrano obrazu dla innego modelu.</p></article>
       <article class="card"><h3>„Preparing Home Assistant” trwa długo</h3><p>Nie odłączaj od razu zasilania. Pierwszy start wymaga internetu. Sprawdź DHCP, DNS, internet i&nbsp;możliwość synchronizacji czasu. Jeśli system nadal nie odpowiada, znajdź jego IP i&nbsp;skorzystaj z&nbsp;oficjalnej diagnostyki.</p></article>
       <article class="card"><h3>Imager nie pokazuje Home Assistant</h3><p>Zaktualizuj Raspberry Pi Imager i&nbsp;ponownie sprawdź kategorię systemów specjalnego zastosowania. Alternatywnie pobierz aktualny oficjalny obraz HAOS i&nbsp;użyj zgodnego programu do zapisu.</p></article>
+      </div>
     </div></section>
 
     <section class="section" id="dalej"><div class="section-label">NASTĘPNE KROKI</div><h2 class="section-title mobile-match-title">Co dalej po instalacji?</h2><div class="card">
@@ -143,6 +148,6 @@
     </ul></div></section>
   </main>
   <footer><div class="footer-company"><span>HA Expert · CVR 46751205</span><span>Mosevej 2, 8620 Kjellerup</span><a href="mailto:kontakt@ha-expert.com">kontakt@ha-expert.com</a><span class="footer-company__desc">Zdalna konfiguracja, integracje i wsparcie Home Assistant.</span></div><div class="footer-inner"><span>© <span id="year"></span> Tomasz Furdal · Home Assistant &amp; Integracje</span><span>Płatności: przelew bankowy · BLIK · MobilePay · Revolut · PayPal</span><a class="footer-privacy-link" href="/pl/polityka-prywatnosci/">Polityka prywatności</a></div></footer>
-  <script src="../../nav.js?v=20261015-menu-guides-2"></script><script src="/pl-services-nav.js?v=20261016-static-menu-1"></script><script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <script src="../../nav.js?v=20261208-header-contact-1"></script><script src="/pl-services-nav.js?v=20261016-static-menu-1"></script><script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>
 </html>

@@ -1,0 +1,36 @@
+/* Keep related guide content on one card surface. */
+.knowledge-page main .guide-topic-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.knowledge-page main .guide-topic-card > .card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.knowledge-page main .guide-topic-card > .card::before {
+  display: none;
+}
+
+.knowledge-page main .guide-topic-card > .diagnostic-table-wrap {
+  overflow-x: auto;
+}
+
+@media (max-width: 700px) {
+  .knowledge-page main .guide-topic-card .diagnostic-table tbody {
+    gap: 24px;
+  }
+
+  .knowledge-page main .guide-topic-card .diagnostic-table tr {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+  }
+}

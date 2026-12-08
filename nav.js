@@ -17,6 +17,41 @@ try {
 
 const navStates = [];
 const MOBILE_NAV_BREAKPOINT = 1328;
+const navLanguage = {
+  pl: { pricing: "#cennik", contact: "/pl/#kontakt", cta: "Napisz do mnie" },
+  en: { pricing: "#pricing", contact: "/en/#contact", cta: "Get in touch" },
+  da: { pricing: "#priser", contact: "/dk/#kontakt", cta: "Skriv til mig" },
+}[document.documentElement.lang.split("-")[0].toLowerCase()];
+
+// Both contact shortcuts use the same short-lived handoff and the latest click wins.
+window.addEventListener("click", (event) => {
+  const link = event.target.closest("header .nav > .nav-cta, header .nav .nav-mobile-menu-cta");
+  if (!link || !navLanguage || !event.isTrusted || event.defaultPrevented || event.button !== 0 ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      (link.target && link.target !== "_self")) return;
+  const normalizePath = (path) => path.replace(/\/index\.html$/, "/").replace(/\/?$/, "/");
+  const path = normalizePath(location.pathname);
+  const target = new URL(link.href, location.href);
+  const destination = new URL(navLanguage.contact, location.origin);
+  if (target.origin !== destination.origin || normalizePath(target.pathname) !== destination.pathname ||
+      target.hash !== destination.hash || !path.startsWith(destination.pathname)) return;
+  try {
+    sessionStorage.setItem("ha_guide_contact", JSON.stringify({ type: "header", path, expiresAt: Date.now() + 120000 }));
+  } catch { return; }
+  const staysOnPage = target.pathname === location.pathname && target.search === location.search;
+  const scrollsToAnchor = window.innerWidth <= MOBILE_NAV_BREAKPOINT && getAnchorTarget(link);
+  if (staysOnPage || scrollsToAnchor) window.dispatchEvent(new Event("ha:header-contact"));
+}, true);
+
+const setNavContactContent = (link, label) => {
+  const chatIcon = document.createElement("span");
+  chatIcon.className = "nav-contact-icon";
+  chatIcon.setAttribute("aria-hidden", "true");
+  const arrow = document.createElement("span");
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "→";
+  link.replaceChildren(chatIcon, label, arrow);
+};
 const NAV_FORUM_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 const NAV_FORUM_BASE_URL = "https://forum.ha-expert.com/";
 const NAV_FORUM_GA4_ID = "G-085D9ZQG66";
@@ -221,14 +256,7 @@ const getAnchorTarget = (link) => {
 
 const scrollToAnchorTarget = (target, behavior = "smooth") => {
   if (target.id === "top") {
-    if (behavior === "smooth") {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-    } else {
-      window.scrollTo(0, 0);
-    }
+    window.scrollTo({ top: 0, behavior });
     return;
   }
 
@@ -255,19 +283,27 @@ const stabilizeInitialMobileView = () => {
 
   const hash = window.location.hash;
   const target = hash ? document.querySelector(hash) : null;
+  let lastAlignedScrollY = window.scrollY;
 
   runAfterLayoutSettles(() => {
-    if (target) {
-      scrollToAnchorTarget(target, "auto");
-    } else {
-      window.scrollTo(0, 0);
+    if (window.location.hash !== hash || window.scrollY !== lastAlignedScrollY ||
+        document.body.classList.contains("mobile-menu-open")) {
+      return;
     }
+
+    if (target) {
+      scrollToAnchorTarget(target, "instant");
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    lastAlignedScrollY = window.scrollY;
     syncHeaderState();
   });
 };
 
 const handleMobileNavigation = (event, link) => {
-  if (window.innerWidth > MOBILE_NAV_BREAKPOINT) {
+  if (window.innerWidth > MOBILE_NAV_BREAKPOINT || event.defaultPrevented ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
     return;
   }
 
@@ -321,6 +357,21 @@ const initDesktopSectionNavigation = () => {
   const primaryNav = document.querySelector("#primary-nav");
   if (!primaryNav || !document.body.classList.contains("pl-home-bg-test")) {
     return;
+  }
+
+  if (document.body.classList.contains("knowledge-page") &&
+      document.querySelector('meta[property="og:type"][content="article"]')) {
+    const guideIndex = document.querySelector("main .demo-back-link");
+    const guideIndexLink = Array.from(primaryNav.querySelectorAll(":scope > ul > li > a"))
+      .find((link) => link.href === guideIndex?.href);
+
+    if (guideIndexLink) {
+      const syncGuideIndex = () => {
+        guideIndexLink.classList.toggle("is-section-active", window.innerWidth > MOBILE_NAV_BREAKPOINT);
+      };
+      syncGuideIndex();
+      window.addEventListener("resize", syncGuideIndex);
+    }
   }
 
   const homeLogo = document.querySelector(".nav > .logo");
@@ -428,32 +479,79 @@ document.querySelectorAll(".nav").forEach((nav) => {
     return;
   }
 
-  const primaryList = nav.querySelector(":scope > nav > ul");
+  const primaryNav = nav.querySelector(":scope > nav");
+  const header = nav.closest("header");
+  if (!primaryNav || !header) {
+    return;
+  }
+
+  const primaryList = primaryNav.querySelector(":scope > ul");
   const primaryCta = nav.querySelector(":scope > .nav-cta");
-  if (primaryList && primaryCta) {
+  if (primaryNav.id) {
+    toggle.setAttribute("aria-controls", primaryNav.id);
+  }
+
+  if (primaryList && primaryCta && navLanguage) {
+    const contactLink = Array.from(primaryList.querySelectorAll(":scope > li > a"))
+      .find((link) => link.href === primaryCta.href);
+    contactLink?.parentElement.classList.add("nav-contact-item");
+
+    const pricingLink = primaryList.querySelector(
+      `:scope > li > a[href$="${navLanguage.pricing}"]`,
+    );
+    const contactItem = pricingLink?.parentElement.nextElementSibling;
+    if (contactItem?.querySelector(`:scope > a[href="${navLanguage.contact}"]`)) {
+      contactItem.classList.add("nav-desktop-only");
+    }
+
     const mobileCtaItem = document.createElement("li");
-    const mobileCta = primaryCta.cloneNode(true);
+    const mobileCta = document.createElement("a");
     mobileCtaItem.className = "nav-mobile-cta-item";
     mobileCta.className = "nav-mobile-menu-cta";
-    mobileCta.removeAttribute("id");
+    mobileCta.href = navLanguage.contact;
+    setNavContactContent(primaryCta, navLanguage.cta);
+    setNavContactContent(mobileCta, navLanguage.cta);
     mobileCtaItem.append(mobileCta);
     primaryList.append(mobileCtaItem);
   }
 
-  const closeMenu = () => {
+  let pageScrollY;
+  const updateMenuTop = () => {
+    primaryNav.style.setProperty("--mobile-menu-top", `${header.getBoundingClientRect().bottom}px`);
+  };
+  const headerObserver = new ResizeObserver(updateMenuTop);
+  const restorePageScroll = () => {
+    if (pageScrollY !== undefined && window.scrollY !== pageScrollY) {
+      window.scrollTo({ top: pageScrollY, behavior: "instant" });
+    }
+  };
+
+  const closeMenu = (restoreFocus = false) => {
+    if (pageScrollY === undefined) {
+      return;
+    }
+
+    headerObserver.disconnect();
     nav.classList.remove("menu-open");
     document.body.classList.remove("mobile-menu-open");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open menu");
     toggle.innerHTML = '<span aria-hidden="true">☰</span>';
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => toggle.blur());
-    });
+    restorePageScroll();
+    pageScrollY = undefined;
+
+    if (restoreFocus) {
+      toggle.focus({ preventScroll: true });
+    }
   };
 
   const openMenu = () => {
+    pageScrollY = window.scrollY;
+    window.scrollTo({ top: pageScrollY, behavior: "instant" });
     nav.classList.add("menu-open");
     document.body.classList.add("mobile-menu-open");
+    updateMenuTop();
+    headerObserver.observe(header);
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Close menu");
     toggle.innerHTML = '<span aria-hidden="true">✕</span>';
@@ -463,7 +561,7 @@ document.querySelectorAll(".nav").forEach((nav) => {
 
   toggle.addEventListener("click", () => {
     if (nav.classList.contains("menu-open")) {
-      closeMenu();
+      closeMenu(true);
     } else {
       closeAllMobileMenus();
       openMenu();
@@ -473,16 +571,42 @@ document.querySelectorAll(".nav").forEach((nav) => {
   window.addEventListener("resize", () => {
     if (window.innerWidth > MOBILE_NAV_BREAKPOINT) {
       closeMenu();
+    } else if (pageScrollY !== undefined) {
+      updateMenuTop();
+      window.requestAnimationFrame(restorePageScroll);
     }
   });
-
-  closeMenu();
 });
 
 initDesktopSectionNavigation();
 
 document.addEventListener("keydown", (event) => {
+  const state = navStates.find(({ nav }) => nav.classList.contains("menu-open"));
+  if (!state || event.defaultPrevented) {
+    return;
+  }
+
   if (event.key === "Escape") {
+    state.closeMenu(true);
+  } else if (event.key === "Tab") {
+    const controls = Array.from(state.nav.querySelectorAll("a[href], button"))
+      .filter((control) => control.getClientRects().length && control.tabIndex >= 0);
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest(".nav.menu-open a[href]:not([role='button'])");
+  if (link && !event.defaultPrevented && !event.metaKey && !event.ctrlKey &&
+      !event.shiftKey && !event.altKey) {
     closeAllMobileMenus();
   }
 });
@@ -522,7 +646,7 @@ window.addEventListener("pageshow", stabilizeInitialMobileView);
   let mobileFrame = false;
   const syncMobileCurrent = () => {
     mobileFrame = false;
-    const mobileLinks = mobileNav ? Array.from(mobileNav.querySelectorAll('a[href]')).filter(link => !link.matches('[role="button"], .nav-mobile-menu-cta')) : [];
+    const mobileLinks = mobileNav ? Array.from(mobileNav.querySelectorAll('a[href]')).filter(link => !link.matches('[role="button"], .nav-mobile-menu-cta') && !link.closest('.nav-desktop-only')) : [];
     mobileLinks.forEach(link => link.removeAttribute('data-mobile-current'));
     if (window.innerWidth > 1328) return;
     const links = mobileLinks.map(link => ({ link, url: new URL(link.href, window.location.href) }))

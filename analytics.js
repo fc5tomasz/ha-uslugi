@@ -276,8 +276,10 @@
         : link.matches(".mobile-bottom-link") ? "mobile_bar_contact" : link.closest("nav,header") ? "menu_contact" : "primary_cta";
       let contactTarget = null, contactAnchor = null;
       try { const url = new URL(link.href, location.href); if (url.origin === location.origin) { contactTarget = url.pathname.replace(/\/index\.html$/, "/"); if (["#kontakt","#contact"].includes(url.hash)) contactAnchor=url.hash; } } catch (error) { /* Button without a URL. */ }
+      const headerDevice = link.matches("header .nav > .nav-cta, header .nav .nav-mobile-menu-cta")
+        ? { device: window.matchMedia("(max-width: 1328px)").matches ? "mobile" : "desktop" } : {};
       track("cta", { path: pathOnly(), action_name: actionName, target_path:contactTarget, section:contactAnchor,
-        element:link.closest(".nav,nav,header,.mobile-bottom-bar") ? "menu" : "cta", source_group:sourceGroup() }, { immediate: true });
+        element:link.closest(".nav,nav,header,.mobile-bottom-bar") ? "menu" : "cta", source_group:sourceGroup(), ...headerDevice }, { immediate: true });
     }
   };
   const handleFormStart = (event) => {

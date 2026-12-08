@@ -19,14 +19,33 @@
 <meta property="og:description" content="Rzetelny wybór metody i instalacja Home Assistant OS na komputerze x86-64 krok po kroku." />
 <meta property="og:url" content="https://ha-expert.com/pl/home-assistant-na-pc-mini-pc-laptopie/" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Home Assistant na PC, mini PC i laptopie – instalacja i konfiguracja od podstaw","description":"Instalacja Home Assistant na komputerze x86-64: HAOS, VM, Container, UEFI i konfiguracja po pierwszym uruchomieniu.","author":{"@type":"Person","@id":"https://ha-expert.com/#person","name":"Tomasz Furdal"},"publisher":{"@type":"Organization","@id":"https://ha-expert.com/#organization","name":"HA Expert Tomasz Furdal","url":"https://ha-expert.com/","logo":{"@type":"ImageObject","url":"https://ha-expert.com/assets/brand/ha-expert-logo-transparent.png"}},"datePublished":"2026-08-12","dateModified":"2026-08-12","mainEntityOfPage":{"@type":"WebPage","@id":"https://ha-expert.com/pl/home-assistant-na-pc-mini-pc-laptopie/"},"url":"https://ha-expert.com/pl/home-assistant-na-pc-mini-pc-laptopie/","inLanguage":"pl"}</script>
-  <link rel="stylesheet" href="../../styles.css?v=20261015-menu-guides-2" />
+  <link rel="stylesheet" href="../../styles.css?v=20261208-desktop-contact-1" />
   <link rel="stylesheet" href="/guides-mobile.css?v=20261015-1" />
+  <link rel="stylesheet" href="/assets/guide-topic-cards.css?v=20261208-2" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18087588380">
 </script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied'});</script>
-  <script src="../../consent.js?v=20261129-ads-attribution-v2">
+  <script src="../../consent.js?v=20261208-header-contact-1">
 </script>
 <script>gtag('js',new Date());gtag('config','AW-18087588380');</script>
+  <style>
+    main :is(#faq .card, .services-grid > .card) h3,
+    main .diagnostic-table th {
+      font-weight: 700;
+    }
+
+    main :is(#faq .card, .services-grid > .card) h3,
+    main .diagnostic-table :is(th, td) {
+      font-size: 18px;
+    }
+
+    @media (max-width: 820px) {
+      main :is(#faq .card, .services-grid > .card) h3,
+      main .diagnostic-table :is(th, td) {
+        font-size: 16px !important;
+      }
+    }
+  </style>
 </head>
 <body class="knowledge-page pl-home-bg-test raspberry-guide">
   <header class="scrolled">
@@ -156,6 +175,7 @@
 <div class="section-label">WYBÓR SPRZĘTU</div>
 <h2 class="section-title mobile-match-title">Czy PC, mini PC albo laptop to dobry wybór?</h2>
 <div class="services-grid services-grid-primary">
+<div class="card guide-topic-card">
 <article class="card">
 <h3>Mini PC lub terminal</h3>
 <p>Sprawdź obsługę x86-64, UEFI, rodzaj dysku i&nbsp;zgodność karty sieciowej. Obudowa, chłodzenie i&nbsp;dostępne porty USB powinny odpowiadać planowanemu miejscu pracy oraz urządzeniom radiowym.</p>
@@ -168,6 +188,7 @@
 <h3>Laptop</h3>
 <p>Może być serwerem, ale nie może usypiać się po zamknięciu pokrywy. Sprawdź chłodzenie, zachowanie po zaniku zasilania oraz stan baterii; uszkodzona lub puchnąca bateria wymaga bezpiecznej wymiany lub usunięcia przez serwis.</p>
 </article>
+</div>
 </div>
 </section>
     <section class="section" id="wymagania">
@@ -189,6 +210,7 @@
     <section class="section" id="metody">
 <div class="section-label">WYBÓR METODY</div>
 <h2 class="section-title mobile-match-title">Home Assistant OS, maszyna wirtualna czy Container?</h2>
+<div class="card guide-topic-card">
 <div class="card diagnostic-table-wrap">
 <table class="diagnostic-table">
 <thead>
@@ -225,6 +247,7 @@
 </div>
 <div class="card">
 <p class="section-subtitle">Home Assistant OS i&nbsp;Home Assistant Container są obecnie dwoma wspieranymi typami instalacji. Dawne metody Home Assistant Core w&nbsp;środowisku Python oraz Home Assistant Supervised zostały wycofane ze wsparcia od wydania 2025.12 i&nbsp;nie są dobrym wyborem do nowej instalacji.</p>
+</div>
 </div>
 </section>
     <section class="section" id="ostrzezenie">
@@ -264,6 +287,7 @@
     <section class="section" id="zapis">
 <div class="section-label">KROK 3</div>
 <h2 class="section-title mobile-match-title">Pobierz i&nbsp;zapisz obraz HAOS Generic x86-64</h2>
+<div class="card guide-topic-card">
 <div class="card">
 <ol class="guide-steps">
 <li>Z&nbsp;<a href="https://www.home-assistant.io/installation/generic-x86-64" target="_blank" rel="noopener noreferrer">oficjalnej strony Generic x86-64</a> pobierz aktualny obraz <strong>Generic x86-64</strong>. Nie utrwalaj numeru wersji z&nbsp;poradnika.</li>
@@ -280,6 +304,7 @@
 <div class="card">
 <h3>Alternatywnie: zapis dysku na drugim komputerze</h3>
 <p>Jeżeli nośnik docelowy można wyjąć lub podłączyć przez odpowiedni adapter, oficjalna instrukcja dopuszcza zapis obrazu na drugim komputerze programem Balena Etcher. Pobierz i&nbsp;rozpakuj aktualny obraz, wybierz <strong>Flash from file</strong>, wskaż właściwy nośnik i&nbsp;rozpocznij zapis. Dla niewyjmowalnego dysku laptopa wybierz Live Ubuntu.</p>
+</div>
 </div>
 </section>
     <section class="section" id="start">
@@ -353,17 +378,15 @@
     <section class="section" id="usb">
 <div class="section-label">SPRZĘT</div>
 <h2 class="section-title mobile-match-title">Zigbee, Z-Wave, Bluetooth i&nbsp;urządzenia USB</h2>
-<div class="card diagnostic-table-wrap">
-<table class="diagnostic-table">
-<thead><tr><th>Instalacja</th><th>Jak udostępnić urządzenie</th></tr></thead>
-<tbody>
-<tr><td><strong>HAOS na dysku</strong></td><td>Podłącz koordynator bezpośrednio do komputera. Po migracji sprawdź, czy integracja wskazuje właściwe urządzenie.</td></tr>
-<tr><td><strong>HAOS w&nbsp;VM</strong></td><td>Skonfiguruj USB passthrough w&nbsp;hypervisorze i&nbsp;przypisz radio wyłącznie do VM. Przetestuj ponowne podłączenie po restarcie hosta.</td></tr>
-<tr><td><strong>Container</strong></td><td>Zmapuj odpowiednie urządzenie z&nbsp;hosta do kontenera, najlepiej przez stabilną ścieżkę urządzenia, i&nbsp;zapewnij wymagane uprawnienia.</td></tr>
-</tbody>
-</table>
+<div class="card guide-faq">
+<p><strong>Instalacja</strong><br>Jak udostępnić urządzenie</p>
+<ol class="guide-steps">
+<li><strong>HAOS na dysku</strong><br>Podłącz koordynator bezpośrednio do komputera. Po migracji sprawdź, czy integracja wskazuje właściwe urządzenie.</li>
+<li><strong>HAOS w&nbsp;VM</strong><br>Skonfiguruj USB passthrough w&nbsp;hypervisorze i&nbsp;przypisz radio wyłącznie do VM. Przetestuj ponowne podłączenie po restarcie hosta.</li>
+<li><strong>Container</strong><br>Zmapuj odpowiednie urządzenie z&nbsp;hosta do kontenera, najlepiej przez stabilną ścieżkę urządzenia, i&nbsp;zapewnij wymagane uprawnienia.</li>
+</ol>
+<p>Te zasady dotyczą koordynatorów Zigbee/Z-Wave oraz adapterów Bluetooth USB. Wbudowany Bluetooth zależy od zgodności sprzętu i&nbsp;wybranej metody instalacji; nie zakładaj jego działania bez sprawdzenia.</p>
 </div>
-<div class="card"><p>Te zasady dotyczą koordynatorów Zigbee/Z-Wave oraz adapterów Bluetooth USB. Wbudowany Bluetooth zależy od zgodności sprzętu i&nbsp;wybranej metody instalacji; nie zakładaj jego działania bez sprawdzenia.</p></div>
 </section>
     <section class="section" id="po-instalacji">
 <div class="section-label">PO INSTALACJI</div>
@@ -388,23 +411,13 @@
     <section class="section" id="problemy">
 <div class="section-label">DIAGNOSTYKA</div>
 <h2 class="section-title mobile-match-title">Typowe problemy</h2>
-<div class="services-grid">
-<article class="card">
-<h3>Brak urządzenia rozruchowego</h3>
-<p>Potwierdź UEFI i&nbsp;wyłączony Secure Boot. Niektóre komputery wymagają ręcznego dodania wpisu EFI wskazującego <code>\EFI\BOOT\bootx64.efi</code>; oficjalna instrukcja podaje także wariant z&nbsp;<code>efibootmgr</code>.</p>
-</article>
-<article class="card">
-<h3>Nie można otworzyć strony</h3>
-<p>Sprawdź Ethernet, DHCP i&nbsp;internet. Użyj adresu IP z&nbsp;routera zamiast nazwy <code>homeassistant.local</code>. Upewnij się, że telefon nie korzysta wyłącznie z&nbsp;sieci komórkowej lub izolowanej sieci gościnnej.</p>
-</article>
-<article class="card">
-<h3>Komputer się usypia</h3>
-<p>Wyłącz uśpienie, hibernację i&nbsp;reakcję na zamknięcie pokrywy w&nbsp;warstwie hosta lub firmware. Serwer Home Assistant powinien działać stale.</p>
-</article>
-<article class="card">
-<h3>USB znika po restarcie VM</h3>
-<p>Przypisz radio według stabilnego identyfikatora urządzenia, sprawdź filtr USB hypervisora i&nbsp;upewnij się, że host nie przejął urządzenia.</p>
-</article>
+<div class="card guide-faq">
+<p class="section-subtitle"><strong role="heading" aria-level="3">Brak urządzenia rozruchowego</strong><br>Potwierdź UEFI i&nbsp;wyłączony Secure Boot. Niektóre komputery wymagają ręcznego dodania wpisu EFI wskazującego <code>\EFI\BOOT\bootx64.efi</code>; oficjalna instrukcja podaje także wariant z&nbsp;<code>efibootmgr</code>.</p>
+<p class="section-subtitle"><strong role="heading" aria-level="3">Nie można otworzyć strony</strong><br>Sprawdź Ethernet, DHCP i&nbsp;internet. Użyj adresu IP z&nbsp;routera zamiast nazwy <code>homeassistant.local</code>. Upewnij się, że telefon nie korzysta wyłącznie z&nbsp;sieci komórkowej lub izolowanej sieci gościnnej.</p>
+<p class="section-subtitle"><strong role="heading" aria-level="3">Komputer się usypia</strong><br>Wyłącz uśpienie, hibernację i&nbsp;reakcję na zamknięcie pokrywy w&nbsp;warstwie hosta lub firmware. Serwer Home Assistant powinien działać stale.</p>
+<p class="section-subtitle"><strong role="heading" aria-level="3">USB znika po restarcie VM</strong><br>Przypisz radio według stabilnego identyfikatora urządzenia, sprawdź filtr USB hypervisora i&nbsp;upewnij się, że host nie przejął urządzenia.</p>
+<p class="section-subtitle">Jeśli instalacja nadal nie działa, wyślij mi zdjęcie ekranu i&nbsp;krótki opis. Napiszę, co sprawdzić dalej i&nbsp;czy dalsza pomoc ma sens.</p>
+<p class="section-subtitle"><a href="/pl/#kontakt" style="color:var(--accent-2)" data-guide-inline-contact>Napisz do mnie</a></p>
 </div>
 </section>
     <section class="section" id="faq">
@@ -476,8 +489,18 @@
 <span>Płatności: przelew bankowy · BLIK · MobilePay · Revolut · PayPal</span><a class="footer-privacy-link" href="/pl/polityka-prywatnosci/">Polityka prywatności</a>
 </div>
 </footer>
-<script src="../../nav.js?v=20261015-menu-guides-2">
+<script src="../../nav.js?v=20261208-header-contact-1">
 </script>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+  window.addEventListener("click", (event) => {
+    if (!event.isTrusted || !event.target.closest("a[data-guide-inline-contact]")) return;
+    event.stopPropagation();
+    if (window.HAExpertAnalytics) window.HAExpertAnalytics.track("cta", {
+      path: location.pathname, action_name: "guide_inline_contact",
+      target_path: "/pl/", section: "#kontakt", element: "content_link"
+    });
+  }, true);
+</script>
 </body>
 </html>

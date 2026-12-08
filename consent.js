@@ -357,8 +357,14 @@
   const consentScriptUrl = document.currentScript && document.currentScript.src;
   if (consentScriptUrl) {
     const tracker = document.createElement("script");
-    tracker.src = new URL("analytics.js?v=20261129-ads-attribution-v2", consentScriptUrl).href;
+    tracker.src = new URL("analytics.js?v=20261208-header-contact-1", consentScriptUrl).href;
     tracker.async = true;
     document.head.appendChild(tracker);
+
+    if (document.querySelector('link[rel="stylesheet"][href^="/guides-mobile.css"]')) {
+      const guideBar = document.createElement("script");
+      guideBar.src = new URL("assets/guide-contact-bar.js?v=5", consentScriptUrl).href;
+      document.head.appendChild(guideBar);
+    }
   }
 })();

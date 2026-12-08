@@ -19,14 +19,33 @@
 <meta property="og:description" content="Choose the right method and install Home Assistant OS on an x86-64 computer step by step." />
 <meta property="og:url" content="https://ha-expert.com/en/home-assistant-on-pc-mini-pc-laptop/" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Home Assistant on a PC, mini PC or laptop – installation and setup from scratch","description":"Install Home Assistant on x86-64 hardware using HAOS, a VM or Container, then complete the initial setup.","author":{"@type":"Person","@id":"https://ha-expert.com/#person","name":"Tomasz Furdal"},"publisher":{"@type":"Organization","@id":"https://ha-expert.com/#organization","name":"HA Expert Tomasz Furdal","url":"https://ha-expert.com/","logo":{"@type":"ImageObject","url":"https://ha-expert.com/assets/brand/ha-expert-logo-transparent.png"}},"datePublished":"2026-08-12","dateModified":"2026-08-12","mainEntityOfPage":{"@type":"WebPage","@id":"https://ha-expert.com/en/home-assistant-on-pc-mini-pc-laptop/"},"url":"https://ha-expert.com/en/home-assistant-on-pc-mini-pc-laptop/","inLanguage":"en"}</script>
-<link rel="stylesheet" href="../../styles.css?v=20261015-menu-guides-2" />
+<link rel="stylesheet" href="../../styles.css?v=20261208-desktop-contact-1" />
   <link rel="stylesheet" href="/guides-mobile.css?v=20261015-1" />
+  <link rel="stylesheet" href="/assets/guide-topic-cards.css?v=20261208-2" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18087588380">
 </script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied'});</script>
-<script src="../../consent.js?v=20261129-ads-attribution-v2">
+<script src="../../consent.js?v=20261208-header-contact-1">
 </script>
 <script>gtag('js',new Date());gtag('config','AW-18087588380');</script>
+  <style>
+    main :is(#faq .card, .services-grid > .card) h3,
+    main .diagnostic-table th {
+      font-weight: 700;
+    }
+
+    main :is(#faq .card, .services-grid > .card) h3,
+    main .diagnostic-table :is(th, td) {
+      font-size: 18px;
+    }
+
+    @media (max-width: 820px) {
+      main :is(#faq .card, .services-grid > .card) h3,
+      main .diagnostic-table :is(th, td) {
+        font-size: 16px !important;
+      }
+    }
+  </style>
 </head>
 <body class="knowledge-page pl-home-bg-test raspberry-guide">
   <header class="scrolled">
@@ -156,6 +175,7 @@
 <div class="section-label">HARDWARE CHOICE</div>
 <h2 class="section-title mobile-match-title">Is a PC, mini PC or laptop a good choice?</h2>
 <div class="services-grid services-grid-primary">
+<div class="card guide-topic-card">
 <article class="card">
 <h3>Mini PC</h3>
 <p>Usually the best balance: small, quiet and efficient, often with an SSD and Ethernet. A used x86-64 office computer can cost less than a new single-board setup.</p>
@@ -168,6 +188,7 @@
 <h3>Laptop</h3>
 <p>It includes a screen, keyboard and short battery backup, but must not suspend when the lid is closed. Remove a damaged or swollen battery rather than leaving it unattended.</p>
 </article>
+</div>
 </div>
 </section>
     <section class="section" id="requirements">
@@ -189,6 +210,7 @@
     <section class="section" id="methods">
 <div class="section-label">CHOOSE A METHOD</div>
 <h2 class="section-title mobile-match-title">Home Assistant OS, a virtual machine or Container?</h2>
+<div class="card guide-topic-card">
 <div class="card diagnostic-table-wrap">
 <table class="diagnostic-table">
 <thead>
@@ -225,6 +247,7 @@
 </div>
 <div class="card">
 <p class="section-subtitle">Home Assistant OS and Home Assistant Container are the two currently supported installation types. The former Home Assistant Core Python-environment and Home Assistant Supervised installation methods became unsupported with release 2025.12 and are not sensible choices for a new system.</p>
+</div>
 </div>
 </section>
     <section class="section" id="warning">
@@ -351,8 +374,15 @@
     <section class="section" id="usb">
 <div class="section-label">HARDWARE</div>
 <h2 class="section-title mobile-match-title">Zigbee, Z-Wave, Bluetooth and USB devices</h2>
-<div class="card diagnostic-table-wrap"><table class="diagnostic-table"><thead><tr><th>Installation</th><th>Device access</th></tr></thead><tbody><tr><td><strong>HAOS on disk</strong></td><td>Connect the coordinator directly and verify the selected device after migration.</td></tr><tr><td><strong>HAOS in a VM</strong></td><td>Configure USB passthrough, assign the radio exclusively to the VM and test it after a host restart.</td></tr><tr><td><strong>Container</strong></td><td>Map the host device into the container, preferably through a stable device path, and grant the required permissions.</td></tr></tbody></table></div>
-<div class="card"><p>The same principles apply to Zigbee/Z-Wave coordinators and USB Bluetooth adapters. Integrated Bluetooth depends on hardware support and the installation method.</p></div>
+<div class="card guide-faq">
+<p><strong>Installation</strong><br>Device access</p>
+<ol class="guide-steps">
+<li><strong>HAOS on disk</strong><br>Connect the coordinator directly and verify the selected device after migration.</li>
+<li><strong>HAOS in a VM</strong><br>Configure USB passthrough, assign the radio exclusively to the VM and test it after a host restart.</li>
+<li><strong>Container</strong><br>Map the host device into the container, preferably through a stable device path, and grant the required permissions.</li>
+</ol>
+<p>The same principles apply to Zigbee/Z-Wave coordinators and USB Bluetooth adapters. Integrated Bluetooth depends on hardware support and the installation method.</p>
+</div>
 </section>
     <section class="section" id="after">
 <div class="section-label">AFTER INSTALLATION</div>
@@ -377,23 +407,13 @@
     <section class="section" id="troubleshooting">
 <div class="section-label">TROUBLESHOOTING</div>
 <h2 class="section-title mobile-match-title">Common problems</h2>
-<div class="services-grid">
-<article class="card">
-<h3>No bootable device</h3>
-<p>Confirm UEFI and disabled Secure Boot. Some systems need a manual EFI entry for <code>\EFI\BOOT\bootx64.efi</code>; the official guide also documents an <code>efibootmgr</code> method.</p>
-</article>
-<article class="card">
-<h3>The page does not open</h3>
-<p>Check Ethernet, DHCP and internet. Use the IP from the router instead of <code>homeassistant.local</code>. Ensure the phone is not on mobile data or an isolated guest network.</p>
-</article>
-<article class="card">
-<h3>The computer suspends</h3>
-<p>Disable sleep, hibernation and lid-close suspension in the relevant host or firmware settings. A Home Assistant server should stay on.</p>
-</article>
-<article class="card">
-<h3>USB disappears after a VM restart</h3>
-<p>Assign the radio by a stable device identifier, check the hypervisor’s USB filter and ensure that the host has not claimed the device.</p>
-</article>
+<div class="card guide-faq">
+<p class="section-subtitle"><strong role="heading" aria-level="3">No bootable device</strong><br>Confirm UEFI and disabled Secure Boot. Some systems need a manual EFI entry for <code>\EFI\BOOT\bootx64.efi</code>; the official guide also documents an <code>efibootmgr</code> method.</p>
+<p class="section-subtitle"><strong role="heading" aria-level="3">The page does not open</strong><br>Check Ethernet, DHCP and internet. Use the IP from the router instead of <code>homeassistant.local</code>. Ensure the phone is not on mobile data or an isolated guest network.</p>
+<p class="section-subtitle"><strong role="heading" aria-level="3">The computer suspends</strong><br>Disable sleep, hibernation and lid-close suspension in the relevant host or firmware settings. A Home Assistant server should stay on.</p>
+<p class="section-subtitle"><strong role="heading" aria-level="3">USB disappears after a VM restart</strong><br>Assign the radio by a stable device identifier, check the hypervisor’s USB filter and ensure that the host has not claimed the device.</p>
+<p class="section-subtitle">If the installation still does not work, send me a photo of the screen and a short description. I will tell you what to check next and whether further help makes sense.</p>
+<a class="knowledge-help-link" href="/en/#contact"><span class="knowledge-help-accent">→ Get in touch</span></a>
 </div>
 </section>
     <section class="section" id="faq">
@@ -460,7 +480,7 @@
 <span>Payments: bank transfer · PayPal · Revolut · MobilePay · BLIK</span><a class="footer-privacy-link" href="/en/privacy-policy/">Privacy Policy</a>
 </div>
 </footer>
-<script src="../../nav.js?v=20261015-menu-guides-2">
+<script src="../../nav.js?v=20261208-header-contact-1">
 </script>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>

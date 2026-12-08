@@ -44,8 +44,48 @@
     } catch { return false; }
   }
 
+  function takeContactClick(inPage = false) {
+    try {
+      const key = "ha_guide_contact";
+      const stored = sessionStorage.getItem(key);
+      if (!stored) return null;
+      sessionStorage.removeItem(key);
+      const entry = JSON.parse(stored);
+      const language = location.pathname.match(/^\/(pl|en|dk)\/(?:index\.html)?$/)?.[1];
+      if (!language || !Number.isFinite(entry?.expiresAt) || entry.expiresAt <= Date.now()) return null;
+      const isHeader = entry.type === "header";
+      const homePath = `/${language}/`;
+      if (inPage) {
+        return isHeader && entry.path === homePath ? { path: homePath, field: "entry_header_contact" } : null;
+      }
+      if (location.hash !== (language === "en" ? "#contact" : "#kontakt")) return null;
+      const referrer = new URL(document.referrer);
+      const previousPath = referrer.pathname.replace(/\/index\.html$/, "/").replace(/\/?$/, "/");
+      if (referrer.origin !== location.origin || previousPath !== entry.path ||
+          !previousPath.startsWith(homePath)) return null;
+      if (isHeader && landingPath.test(previousPath)) return { path: previousPath, field: "entry_header_contact" };
+      if (entry.type === undefined && /^\/(pl|en|dk)\/[a-z0-9-]+\/$/.test(previousPath)) {
+        return { path: previousPath, field: "entry_guide_contact" };
+      }
+      return null;
+    } catch { return null; }
+  }
+
+  let contactClick = takeContactClick();
+  let clickSubmissionId = null;
+  window.addEventListener("ha:header-contact", () => {
+    contactClick = takeContactClick(true);
+    clickSubmissionId = null;
+  });
+
   window.HAExpertContactAttribution = Object.freeze({ append(formData) {
     formData.set("entry_v", "1");
+    const id = formData.get("submission_id");
+    // Match the first submission, including a retry with the same identifier.
+    if (contactClick && typeof id === "string" && id && (!clickSubmissionId || clickSubmissionId === id)) {
+      clickSubmissionId = id;
+      formData.set(contactClick.field, contactClick.path);
+    }
     const analyticsAllowed = allowed("analytics");
     const entry = entryContext(analyticsAllowed);
     if (!analyticsAllowed) {
