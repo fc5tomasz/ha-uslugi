@@ -3357,3 +3357,14 @@ body.guides-index-page main a.knowledge-link { font-weight:400; }
     white-space:nowrap;
   }
 }
+
+/* Local preview: home pages, services and guides. Grouped inner sections stay unframed. */
+body:is(.en-home-page, .dk-home-page) main :is(.hero-copy, .card),
+body.knowledge-page:not(.policy-page) main :is(.card:not(.guide-topic-card > .card), .ai-flow > span) {
+  background: #103F35;
+  border-color: #286454;
+}
+
+body:is(.pl-home-page, .en-home-page, .dk-home-page) main > #top .hero-copy::before {
+  background: none;
+}

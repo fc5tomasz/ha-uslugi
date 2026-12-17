@@ -25,3 +25,17 @@
     font-size:17px;
   }
 }
+
+/* In the two-column layout the introduction determines the height of the photo. */
+@media (min-width: 1025px) {
+  body.pl-home-bg-test .about-photo-card {
+    position: relative;
+    align-self: stretch;
+  }
+  body.pl-home-bg-test .about-photo {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}

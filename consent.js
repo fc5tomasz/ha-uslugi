@@ -73,7 +73,9 @@
     return "en";
   };
 
+  const welcome = document.currentScript?.hasAttribute("data-welcome");
   const detectLang = () => {
+    if (welcome) return normalizeLang(document.documentElement.lang);
     try {
       const searchLang = new URLSearchParams(window.location.search).get("lang");
       if (searchLang) return normalizeLang(searchLang);
@@ -234,7 +236,7 @@
     return label;
   };
 
-  const renderBanner = (mode = "initial") => {
+  const renderBanner = (mode = "initial", languageChange = false) => {
     if (!document.body) return;
     removeBanner();
     const copy = COPY[detectLang()] || COPY.en;
@@ -310,7 +312,7 @@
     const mobileBottomBar = document.querySelector(".mobile-bottom-bar");
     if (mobileBottomBar) resizeObserver.observe(mobileBottomBar);
     updateBannerLayout();
-    if (mode === "initial") sendConsentStat("render", {
+    if (mode === "initial" && !languageChange) sendConsentStat("render", {
       event_id: window.crypto && typeof window.crypto.randomUUID === "function"
         ? window.crypto.randomUUID() : `${Date.now()}_${Math.random().toString(36).slice(2)}`
     });
@@ -324,6 +326,22 @@
     document.body.appendChild(privacyButton);
     updateBannerLayout();
   };
+
+  if (welcome) window.addEventListener("ha:welcome-language", () => {
+    if (privacyButton) {
+      const label = COPY[detectLang()].privacyButton;
+      privacyButton.textContent = label;
+      privacyButton.setAttribute("aria-label", label);
+    }
+    if (!banner) return;
+    const options = [...banner.querySelectorAll("input")].map(input => [input.name, input.checked]);
+    renderBanner(options.length ? "settings" : "initial", true);
+    for (const [name, checked] of options) {
+      const input = banner.querySelector('input[name="' + name + '"]');
+      input.checked = checked;
+      input.dispatchEvent(new Event("change"));
+    }
+  });
 
   const initializeBody = () => {
     renderPrivacyButton();

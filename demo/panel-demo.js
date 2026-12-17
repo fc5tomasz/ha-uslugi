@@ -357,7 +357,6 @@
     }
     const linkMap = {
       pl: {
-        home: "/pl/",
         services: "/pl/#uslugi",
         who: "/pl/#dla-kogo",
         process: "/pl/#jak-pracuje",
@@ -367,7 +366,6 @@
         cta: "/pl/#kontakt"
       },
       en: {
-        home: "/en/",
         services: "/en/#services",
         who: "/en/#who-its-for",
         process: "/en/#how-i-work",
@@ -377,7 +375,6 @@
         cta: "/en/#contact"
       },
       dk: {
-        home: "/dk/",
         services: "/dk/#ydelser",
         who: "/dk/#for-hvem",
         process: "/dk/#saadan-arbejder-jeg",
@@ -389,7 +386,6 @@
     };
     const links = linkMap[lang] || linkMap.pl;
     const navHrefMap = {
-      "#demo-home-link": links.home,
       "#demo-nav-services": links.services,
       "#demo-nav-who": links.who,
       "#demo-nav-process": links.process,

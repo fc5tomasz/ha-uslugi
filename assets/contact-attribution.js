@@ -61,8 +61,11 @@
       if (location.hash !== (language === "en" ? "#contact" : "#kontakt")) return null;
       const referrer = new URL(document.referrer);
       const previousPath = referrer.pathname.replace(/\/index\.html$/, "/").replace(/\/?$/, "/");
-      if (referrer.origin !== location.origin || previousPath !== entry.path ||
-          !previousPath.startsWith(homePath)) return null;
+      if (referrer.origin !== location.origin || previousPath !== entry.path) return null;
+      if (entry.type === "welcome" && previousPath === "/" && entry.language === language) {
+        return { path: "/", field: "entry_welcome_contact" };
+      }
+      if (!previousPath.startsWith(homePath)) return null;
       if (isHeader && landingPath.test(previousPath)) return { path: previousPath, field: "entry_header_contact" };
       if (entry.type === undefined && /^\/(pl|en|dk)\/[a-z0-9-]+\/$/.test(previousPath)) {
         return { path: previousPath, field: "entry_guide_contact" };
@@ -72,6 +75,25 @@
   }
 
   let contactClick = takeContactClick();
+  // WebKit may align the anchor before late fonts reflow the home page.
+  if (contactClick?.field === "entry_welcome_contact") {
+    const target = document.getElementById(location.hash.slice(1));
+    const input = new AbortController();
+    for (const type of ["pointerdown", "touchstart", "wheel", "keydown", "focusin"]) {
+      window.addEventListener(type, () => input.abort(), { signal: input.signal, passive: true });
+    }
+    window.addEventListener("load", async () => {
+      await document.fonts.ready;
+      requestAnimationFrame(() => {
+        if (input.signal.aborted) return;
+        input.abort();
+        if (!target || location.hash !== "#" + target.id) return;
+        const top = target.getBoundingClientRect().top;
+        const header = document.querySelector("header").getBoundingClientRect().bottom;
+        if (top < header || top > header + 48) target.scrollIntoView({behavior: "instant", block: "start"});
+      });
+    }, {once: true});
+  }
   let clickSubmissionId = null;
   window.addEventListener("ha:header-contact", () => {
     contactClick = takeContactClick(true);

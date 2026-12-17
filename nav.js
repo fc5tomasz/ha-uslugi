@@ -200,6 +200,23 @@ if ("scrollRestoration" in window.history) {
   window.history.scrollRestoration = "manual";
 }
 
+const welcomeLogo = document.querySelector("header .logo");
+welcomeLogo?.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey ||
+      event.metaKey || event.shiftKey) return;
+
+  const language = document.documentElement.lang.split("-")[0].toLowerCase();
+  try {
+    sessionStorage.setItem("ha_welcome_language", language === "da" ? "dk" : language);
+  } catch {}
+
+  if (window.location.pathname === "/") {
+    event.preventDefault();
+    closeAllMobileMenus();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+});
+
 const closeAllMobileMenus = () => {
   navStates.forEach(({ closeMenu }) => closeMenu());
 };
@@ -275,15 +292,18 @@ const runAfterLayoutSettles = (callback) => {
   });
 };
 
-const stabilizeInitialMobileView = () => {
-  if (window.innerWidth > MOBILE_NAV_BREAKPOINT) {
+const stabilizeInitialView = async () => {
+  const hash = window.location.hash;
+  const serviceAnchor = { "/pl/": "#uslugi", "/en/": "#services", "/dk/": "#ydelser" }[window.location.pathname];
+  if (window.innerWidth > MOBILE_NAV_BREAKPOINT && hash !== serviceAnchor) {
     syncHeaderState();
     return;
   }
 
-  const hash = window.location.hash;
   const target = hash ? document.querySelector(hash) : null;
   let lastAlignedScrollY = window.scrollY;
+  // Manual history restoration also applies when returning to the offer via Back.
+  if (hash === serviceAnchor) await document.fonts.ready;
 
   runAfterLayoutSettles(() => {
     if (window.location.hash !== hash || window.scrollY !== lastAlignedScrollY ||
@@ -449,7 +469,7 @@ const initDesktopSectionNavigation = () => {
     if (homeLogo) {
       homeLogo.classList.toggle("is-section-active", activateLogo);
 
-      if (activateLogo) {
+      if (activateLogo && window.location.pathname === "/") {
         homeLogo.setAttribute("aria-current", "location");
       } else if (homeLogo.getAttribute("aria-current") === "location") {
         homeLogo.removeAttribute("aria-current");
@@ -669,8 +689,8 @@ const refreshMobileBottomBar = () => {
 window.addEventListener("load", refreshMobileBottomBar);
 window.addEventListener("pageshow", refreshMobileBottomBar);
 window.addEventListener("resize", refreshMobileBottomBar);
-window.addEventListener("load", stabilizeInitialMobileView);
-window.addEventListener("pageshow", stabilizeInitialMobileView);
+window.addEventListener("load", stabilizeInitialView);
+window.addEventListener("pageshow", stabilizeInitialView);
 
 (() => {
   if (!["pl", "en", "da"].includes(document.documentElement.lang.split("-")[0].toLowerCase())) return;
